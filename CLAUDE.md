@@ -1,12 +1,12 @@
 # Portfolio site
 
-Hamza Ahmed's personal portfolio. Live at https://hamza-ahmed-cs.netlify.app/, hosted on Netlify as a static site.
+Hamza Ahmed's personal portfolio. Site address: https://personal-portfolio-up.netlify.app/, hosted on Netlify as a static site.
 
 **Project rules are in [docs/RULES.md](docs/RULES.md). Read them before any work.** They cover workflow, commits and PRs, testing, placeholders and known issues.
 
 ## Current state
 
-The live code is the **old** site. A final new design is ready to be built to replace it.
+The new design is being built in parts on the `redesign` branch. `main` keeps the old site until the whole redesign is done. Built so far: foundation, navbar, hero and footer. About, Services, Skills, Projects, Process, Testimonials, FAQ and Contact are marked placeholder sections.
 
 - **Design reference:** [docs/design/portfolio-design.html](docs/design/portfolio-design.html), with its images in `docs/design/img/`. It is the source of truth for layout, copy, colours, type, breakpoints and behaviour. Do not edit it.
 - It is a single-file preview, not production code. When building from it:
@@ -20,22 +20,25 @@ The live code is the **old** site. A final new design is ready to be built to re
 
 ## Stack
 
-- Now: HTML, SASS compiled with Gulp (plus PurgeCSS), vanilla JavaScript. GSAP, Typed.js and Font Awesome come from CDNs.
-- Target: plain HTML, CSS and JavaScript. No framework. The design's CSS is plain CSS with custom properties. Removing SASS and Gulp changes how the site is built, so confirm it with the owner before doing it.
+- HTML, SASS compiled with Gulp (plus PurgeCSS) and vanilla JavaScript modules. No framework and no third-party scripts, styles or fonts.
+- Design tokens are CSS custom properties in `sass/base/_tokens.scss`.
+- Removing SASS and Gulp changes how the site is built, so confirm it with the owner before doing it.
 
 ## Folder structure
 
 ```
 index.html       the page
-app.js           all JavaScript
-sass/            SASS source: index.scss, _variables, _base, _breakpoints, components/
-css/             index.css (built from sass/), utility.css (hand-written, no SASS source)
-img/             images
+js/              theme-init.js (runs in the head), main.js and modules/
+sass/            SASS source: index.scss, _breakpoints, base/, components/
+css/             index.css (built from sass/)
+fonts/           self-hosted woff2 fonts and their licences
+img/             images, icons/ (favicons) and og-image.png
+robots.txt, sitemap.xml
 utils/CV.pdf     downloadable CV
 gulpfile.js      SASS build
 docs/            RULES.md and design/ (the design reference)
-netlify.toml     Netlify build command and publish folder
-scripts/         build-site.js: copies the public files into dist/
+netlify.toml     Netlify build command, publish folder and security headers
+scripts/         build-site.js (copies the public files into dist/) and check-build.js (tests it)
 dist/            publish output (not committed)
 .claude/skills/  accessibility, performance, seo, netlify-forms
 ```
@@ -46,15 +49,17 @@ Needs Node.js (checked with Node 24).
 
 ```bash
 npm ci                 # install
-npx gulp               # build css/index.css, then watch sass/ and *.html (Ctrl+C to stop)
+npx gulp               # build css/index.css, then watch (Ctrl+C to stop)
+npm run build          # build the CSS once, then dist/
+npm test               # build dist/ and check links and published files
 npx serve .            # local preview, in a second terminal
 ```
 
 - `css/index.css` is committed and served as is. After a SASS change, rebuild and commit the CSS. Do not edit it by hand.
-- PurgeCSS only scans `*.html`. A class that only JavaScript adds is removed from the built CSS.
-- `npm test` is only a stub. No test setup exists yet.
+- PurgeCSS scans `*.html` and `js/`. Some selectors need the safelist in `gulpfile.js`. Check the built CSS after adding attribute selectors.
+- The Content-Security-Policy in `netlify.toml` blocks inline scripts, `style` attributes, `<style>` blocks and files from other sites. A local server does not send these headers, so check the console on a Netlify deploy preview.
 - Preview the design reference at `/docs/design/portfolio-design.html` on the same local server.
-- Netlify publishes only `dist/` (see `netlify.toml`). Run `node scripts/build-site.js` to build it, and `npx serve dist` to preview what will be published. A new public file must be in the script's list. See "Publishing" in [docs/RULES.md](docs/RULES.md).
+- Netlify publishes only `dist/` (see `netlify.toml`). Run `npm run build` to build it, and `npx serve dist` to preview what will be published. A new public file must be in the script's list. See "Publishing" in [docs/RULES.md](docs/RULES.md).
 
 ## Coding conventions
 
@@ -74,6 +79,8 @@ npx serve .            # local preview, in a second terminal
 - **No framework.**
 
 ## Workflow
+
+While the redesign is in progress, its branches start from an up-to-date `redesign` and their pull requests target `redesign` (see [docs/RULES.md](docs/RULES.md)). Otherwise:
 
 1. `git checkout main && git pull`
 2. Create a branch for one feature, fix or major piece of work.

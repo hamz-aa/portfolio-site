@@ -1,43 +1,17 @@
+// Mobile first: base styles are for small screens, these queries scale up.
+
 $breakpoints: (
-  "xs": 0,
-  "sm": 480px,
-  "md": 720px,
-  "lg": 960px,
-  "xl": 1200px,
+  "xs": 381px,
+  "sm": 641px,
+  "lg": 981px, // full navbar and two-column hero
+  "xl": 1181px, // roomier navbar
+  "xxl": 1500px,
 );
 
-@mixin xs {
-  @media (max-width: map-get($breakpoints, "xs")) {
-    @content;
-  }
-}
+@use "sass:map";
 
-@mixin sm {
-  @media (max-width: map-get($breakpoints, "sm")) {
-    @content;
-  }
-}
-
-@mixin md {
-  @media (max-width: map-get($breakpoints, "md")) {
-    @content;
-  }
-}
-
-@mixin lg {
-  @media (max-width: map-get($breakpoints, "lg")) {
-    @content;
-  }
-}
-
-@mixin xl {
-  @media (max-width: map-get($breakpoints, "xl")) {
-    @content;
-  }
-}
-
-@mixin breakpoint($bp: 0) {
-  @media (max-width: $bp) {
+@mixin from($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
     @content;
   }
 }

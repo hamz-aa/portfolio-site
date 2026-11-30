@@ -1,12 +1,19 @@
-@import "variables";
+// Entry point. Builds to css/index.css.
+// Order matters: tokens and base first, then layout, components and motion last.
 
-@import "base";
-@import "breakpoints";
+@use "base/fonts";
+@use "base/tokens";
+@use "base/reset";
+@use "base/typography";
+@use "base/layout";
 
-@import "components/navbar";
-@import "components/home";
-@import "components/about";
-@import "components/skills";
-@import "components/projects";
-@import "components/contact";
-@import "components/footer";
+@use "components/buttons";
+@use "components/placeholder";
+@use "components/header";
+@use "components/menu";
+@use "components/hero";
+@use "components/hero-browser";
+@use "components/pending-section";
+@use "components/footer";
+
+@use "base/motion";

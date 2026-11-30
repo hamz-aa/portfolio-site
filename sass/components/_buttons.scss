@@ -1,0 +1,102 @@
+@use "../breakpoints" as *;
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  overflow: hidden;
+  padding: 16px 24px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  font: 600 var(--fs-md) / 1 var(--f-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s, border-color 0.2s;
+
+  svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s;
+  }
+
+  @include from("sm") {
+    min-height: var(--tap);
+  }
+}
+
+.btn-primary {
+  background: var(--accent-strong);
+  color: var(--accent-ink);
+  box-shadow: 0 10px 24px -12px var(--accent);
+
+  // Shine that sweeps across on hover
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s;
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 28px -12px var(--accent);
+
+    svg {
+      transform: translateX(4px);
+    }
+
+    &::after {
+      left: 130%;
+    }
+  }
+}
+
+.btn-ghost {
+  border-color: var(--line);
+  background: var(--surface);
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--fg);
+  }
+}
+
+.btn-sm {
+  min-height: var(--tap);
+  padding: 11px 16px;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--fg);
+  transition: transform 0.2s, border-color 0.2s;
+
+  &:hover {
+    border-color: var(--fg);
+    transform: rotate(12deg);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}

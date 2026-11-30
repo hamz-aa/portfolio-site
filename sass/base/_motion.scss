@@ -1,0 +1,30 @@
+// Reveal on scroll. Content is readable without JavaScript:
+// the script only adds .reveal-pending to elements that are off screen.
+
+.reveal-pending,
+.reveal-active {
+  transition: transform 0.8s var(--ease-out), opacity 0.8s;
+}
+
+.reveal-pending {
+  transform: translateY(26px);
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal-pending {
+    transform: none;
+    opacity: 1;
+  }
+}

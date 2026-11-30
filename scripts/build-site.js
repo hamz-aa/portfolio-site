@@ -6,16 +6,13 @@ const path = require("path");
 const root = path.join(__dirname, "..");
 const out = path.join(root, "dist");
 
-const required = ["index.html", "app.js", "css", "img", "utils/CV.pdf"];
-const optional = ["robots.txt", "sitemap.xml"];
+const files = ["index.html", "robots.txt", "sitemap.xml", "js", "css", "fonts", "img", "utils/CV.pdf"];
 
 fs.rmSync(out, { recursive: true, force: true });
 
-for (const item of [...required, ...optional]) {
-  const from = path.join(root, item);
-  if (optional.includes(item) && !fs.existsSync(from)) continue;
-  // A missing required item throws, so a broken site is never published.
-  fs.cpSync(from, path.join(out, item), { recursive: true });
+for (const item of files) {
+  // A missing item throws, so a broken site is never published.
+  fs.cpSync(path.join(root, item), path.join(out, item), { recursive: true });
 }
 
 console.log("Site files copied to dist/");
