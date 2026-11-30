@@ -1,1 +1,20 @@
-node_modules
+# Dependencies
+node_modules/
+
+# Build output (css/ is not ignored: the compiled CSS is committed and served by the site)
+dist/
+.netlify/
+*.css.map
+
+# Logs and local environment
+*.log
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local tool settings
+.claude/settings.local.json

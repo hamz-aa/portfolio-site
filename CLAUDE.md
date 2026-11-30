@@ -1,0 +1,93 @@
+# Portfolio site
+
+Hamza Ahmed's personal portfolio. Live at https://hamza-ahmed-cs.netlify.app/, hosted on Netlify as a static site.
+
+**Project rules are in [docs/RULES.md](docs/RULES.md). Read them before any work.** They cover workflow, commits and PRs, testing, placeholders and known issues.
+
+## Current state
+
+The live code is the **old** site. A final new design is ready to be built to replace it.
+
+- **Design reference:** [docs/design/portfolio-design.html](docs/design/portfolio-design.html), with its images in `docs/design/img/`. It is the source of truth for layout, copy, colours, type, breakpoints and behaviour. Do not edit it.
+- It is a single-file preview, not production code. When building from it:
+  - The first line is a wrapper from the preview tool. It sets `box-sizing`, `img{max-width:100%}`, a `[hidden]` rule and body defaults. Write a proper `<!doctype html>`, `<html lang="en">` and `<head>`, and carry over only the base styles the page needs.
+  - Leave out the "Review notes" `<aside class="review">` and its CSS.
+  - The project cards, filters and counts are rendered by JavaScript. Put the real project cards in the HTML so they work without JavaScript and can be indexed, then filter them with JavaScript.
+  - The two MERN cards are placeholders with inline SVG illustrations.
+  - The contact form only imitates sending.
+  - It uses inline SVG icons and no GSAP, Typed.js or Font Awesome. It loads three fonts from Google Fonts.
+  - It supports light and dark themes and `prefers-reduced-motion`. Keep both.
+
+## Stack
+
+- Now: HTML, SASS compiled with Gulp (plus PurgeCSS), vanilla JavaScript. GSAP, Typed.js and Font Awesome come from CDNs.
+- Target: plain HTML, CSS and JavaScript. No framework. The design's CSS is plain CSS with custom properties. Removing SASS and Gulp changes how the site is built, so confirm it with the owner before doing it.
+
+## Folder structure
+
+```
+index.html       the page
+app.js           all JavaScript
+sass/            SASS source: index.scss, _variables, _base, _breakpoints, components/
+css/             index.css (built from sass/), utility.css (hand-written, no SASS source)
+img/             images
+utils/CV.pdf     downloadable CV
+gulpfile.js      SASS build
+docs/            RULES.md and design/ (the design reference)
+.claude/skills/  accessibility, performance, seo, netlify-forms
+```
+
+## Run and build
+
+Needs Node.js (checked with Node 24).
+
+```bash
+npm ci                 # install
+npx gulp               # build css/index.css, then watch sass/ and *.html (Ctrl+C to stop)
+npx serve .            # local preview, in a second terminal
+```
+
+- `css/index.css` is committed and served as is. After a SASS change, rebuild and commit the CSS. Do not edit it by hand.
+- PurgeCSS only scans `*.html`. A class that only JavaScript adds is removed from the built CSS.
+- `npm test` is only a stub. No test setup exists yet.
+- Preview the design reference at `/docs/design/portfolio-design.html` on the same local server.
+- There is no `netlify.toml`. Build and publish settings live in the Netlify dashboard. Check them before changing the folder layout or build.
+
+## Coding conventions
+
+- Semantic HTML: one `h1`, headings in order, landmarks, real `<button>` and `<a>` elements.
+- CSS: mobile first for new code (base styles for small screens, `min-width` queries to scale up). The design is written with `max-width` queries, so convert them and check that the result matches at each width. Use custom properties for colours and fonts. Use class selectors and avoid `!important`, except in the reduced-motion override.
+- JavaScript: vanilla, `const` and `let`, small functions, a deferred script, no inline handlers. The page content must be readable and navigable without JavaScript.
+- Match the existing style: 2-space indent, double quotes.
+- Files and class names: lowercase with hyphens.
+- Add a library only if the owner agrees.
+
+## Quality bar
+
+- **Mobile first.** Check at 360, 768, 1024 and 1440 px wide with no horizontal scroll.
+- **Accessible.** WCAG 2.2 AA: keyboard use, visible focus, enough contrast in both themes, labelled form fields, alt text, reduced motion respected. Tap targets at least 44px, as in the design.
+- **Fast.** Aim for Lighthouse mobile scores of 90 or more for performance, and 95 or more for accessibility, best practices and SEO. WebP or AVIF images with `width` and `height`, lazy loading below the fold, deferred JavaScript.
+- **SEO.** Unique title, meta description, canonical URL, Open Graph tags, `robots.txt`, `sitemap.xml`, JSON-LD for the person. No placeholder values in meta tags or structured data.
+- **No framework.**
+
+## Workflow
+
+1. `git checkout main && git pull`
+2. Create a branch for one feature, fix or major piece of work.
+3. Build it, then create and run the tests it needs.
+4. Commit, push, and open a PR with `gh pr create`. If `gh` is missing or not logged in, stop and give the owner the exact command to run.
+5. Do not merge. The owner merges and deletes the branch.
+
+No references to AI tools in commits or PRs. The full rule is in [docs/RULES.md](docs/RULES.md).
+
+## Planned later work
+
+- **CV download link:** wire the new design's "Download CV" button to `utils/CV.pdf` and check the file is current.
+- **Email link:** wire the `mailto:` links and the "Copy" button, and confirm the address with the owner.
+- **Contact form that really sends:** use **Netlify Forms**. It suits a static Netlify site and needs no backend (checked against the `netlify-forms` skill; not yet tested on this site).
+  - Give the form `name="contact"`, `method="POST"` and `data-netlify="true"` in the static HTML. The design's form has no `name` yet.
+  - Add a honeypot field (`netlify-honeypot="bot-field"`).
+  - For sending with `fetch`, post URL-encoded data (not JSON) including `form-name`. Show success and error states, and check the response status.
+  - In the Netlify dashboard, the owner enables form detection, redeploys, and sets up email notifications.
+  - It cannot be tested on a plain local server. Test on a Netlify deploy preview or the live site.
+  - Remove the "Design preview" message.
