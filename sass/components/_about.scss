@@ -1,0 +1,107 @@
+// About: framed portrait beside the text and key facts.
+
+@use "../breakpoints" as *;
+
+// The tilted frames stick out a little, so they are clipped at the section
+// edge and can never cause sideways scrolling.
+.about {
+  overflow-x: clip;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: center;
+
+  @include from("lg") {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+
+.portrait {
+  position: relative;
+  width: calc(100% - 28px);
+  max-width: 380px;
+  margin-inline: auto;
+
+  @include from("lg") {
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  // Tinted block behind the photo
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 8% 0 -6% 8%;
+    border-radius: var(--radius-3xl);
+    background: var(--tint);
+    transform: rotate(3deg);
+  }
+
+  // Outline frame
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--fg);
+    border-radius: var(--radius-3xl);
+    transform: rotate(-2deg);
+  }
+}
+
+.portrait__img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-3xl);
+  background: var(--surface-2);
+}
+
+.about__body {
+  max-width: 58ch;
+  margin-top: 18px;
+  color: var(--muted);
+}
+
+.about__body--first {
+  margin-top: var(--space-5);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 30px;
+
+  @include from("sm") {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.fact {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+
+  dt {
+    color: var(--muted);
+    font: 500 var(--fs-2xs)/1.6 var(--f-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin-top: 6px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  // Room for the dashed placeholder outline between words
+  .fact__note {
+    margin-inline: var(--space-1);
+  }
+}

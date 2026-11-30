@@ -126,21 +126,128 @@
       </div>
     </section>
 
-    <!-- PLACEHOLDER: About section, to be built in a later update -->
-    <section class="section pending" id="about" aria-labelledby="about-title" tabindex="-1">
-      <div class="container" data-reveal>
-        <p class="eyebrow">About</p>
-        <h2 id="about-title">A developer who keeps you in the loop.</h2>
-        <p class="ph-banner" data-placeholder>PLACEHOLDER · this section is not built yet</p>
+    <section class="stats" aria-label="At a glance">
+      <div class="container">
+        <ul class="stats__grid" data-reveal>
+          <li class="stats__item"><b class="stats__value" data-count="9">9</b><span class="stats__label">projects built, each with a live demo and code on GitHub</span></li>
+          <li class="stats__item"><b class="stats__value" data-count="3.85">3.85</b><span class="stats__label">CGPA, BS Computer Science, Bahria University (to semester 7)</span></li>
+          <li class="stats__item"><b class="stats__value" data-count="2024" data-count-from="2000">2024</b><span class="stats__label">web development internship completed at CodeAlpha</span></li>
+          <!-- PLACEHOLDER: a real 4th fact, such as client projects delivered or typical reply time -->
+          <li class="stats__item"><b class="stats__value"><span class="ph" data-placeholder>24h</span></b><span class="stats__label"><span class="ph" data-placeholder>typical reply time (to be confirmed)</span></span></li>
+        </ul>
       </div>
     </section>
 
-    <!-- PLACEHOLDER: Services section, to be built in a later update -->
-    <section class="section section--band pending" id="services" aria-labelledby="services-title" tabindex="-1">
-      <div class="container" data-reveal>
-        <p class="eyebrow">Services</p>
-        <h2 id="services-title">What you can hire me for</h2>
-        <p class="ph-banner" data-placeholder>PLACEHOLDER · this section is not built yet</p>
+    <section class="section about" id="about" aria-labelledby="about-title" tabindex="-1">
+      <div class="container about__grid">
+        <div class="portrait" data-reveal>
+          <img class="portrait__img" src="img/profile.webp" alt="Portrait of Hamza Ahmed" width="360" height="436" loading="lazy" decoding="async">
+        </div>
+        <div data-reveal>
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">A developer who keeps you in the loop.</h2>
+          <p class="about__body about__body--first">I'm a computer science student and full stack developer. I like turning a rough idea into a clean, working website, and I care about the details clients notice: spacing, speed, and how it feels on a phone.</p>
+          <p class="about__body">I've built nine projects with HTML, CSS, JavaScript and SCSS, and I work with React, Node, Express and MongoDB for full stack apps. I also build Python and Django backends and add AI features and automation. You get plain-language updates and a product you can actually use.</p>
+          <dl class="facts">
+            <div class="fact"><dt>Based in</dt><dd>Karachi, Pakistan</dd></div>
+            <!-- PLACEHOLDER: confirm the English level -->
+            <div class="fact"><dt>Languages</dt><dd>English <span class="ph fact__note" data-placeholder>(professional)</span>, Urdu</dd></div>
+            <div class="fact"><dt>Studying</dt><dd>BS Computer Science, 2021 to 2025</dd></div>
+            <!-- PLACEHOLDER: confirm working hours and overlap with client time zones -->
+            <div class="fact"><dt>Working hours</dt><dd><span class="ph" data-placeholder>Mon to Fri, 10:00 to 19:00 (UTC+5)</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--band" id="services" aria-labelledby="services-title" tabindex="-1">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title">What you can hire me for</h2>
+          <p class="lede">Pick a service or tell me what you need. Every project starts with a free chat about your goals.</p>
+        </div>
+        <div class="services__grid">
+          <article class="service" data-reveal>
+            <div class="service__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+            <h3>Business websites and landing pages</h3>
+            <p>A clear, fast page that explains what you do and makes it easy to contact you.</p>
+            <ul class="service__list">
+              <li>Mobile-first, responsive layout</li>
+              <li>Clean code and fast loading</li>
+              <li>Basic SEO set-up</li>
+              <li>Figma or screenshot to code</li>
+            </ul>
+            <!-- PLACEHOLDER: confirm the starting price and delivery time -->
+            <p class="service__price">From <span class="ph" data-placeholder>$150</span> · <span class="ph" data-placeholder>5 to 7 days</span></p>
+          </article>
+          <article class="service" data-reveal>
+            <div class="service__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+            <h3>React front ends and web apps</h3>
+            <p>Interactive interfaces built with React, Redux and modern CSS, ready to plug into your API.</p>
+            <ul class="service__list">
+              <li>Dashboards, forms and stores</li>
+              <li>Reusable components</li>
+              <li>Animation with GSAP where it helps</li>
+            </ul>
+            <!-- PLACEHOLDER: confirm the starting price and delivery time -->
+            <p class="service__price">From <span class="ph" data-placeholder>$250</span> · <span class="ph" data-placeholder>7 to 14 days</span></p>
+          </article>
+          <article class="service" data-reveal>
+            <div class="service__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+            <h3>MERN full stack apps</h3>
+            <p>Front end, REST API, database and login in one stack, built step by step with you.</p>
+            <ul class="service__list">
+              <li>Node, Express and MongoDB</li>
+              <li>JWT sign-in</li>
+              <li>Deployed and documented</li>
+            </ul>
+            <!-- PLACEHOLDER: confirm the starting price and delivery time -->
+            <p class="service__price">From <span class="ph" data-placeholder>$500</span> · <span class="ph" data-placeholder>3 to 5 weeks</span></p>
+          </article>
+          <article class="service" data-reveal>
+            <div class="service__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
+            <h3>Python and Django backends</h3>
+            <p>Solid server-side code for your product: data models, admin, APIs and login.</p>
+            <ul class="service__list">
+              <li>Django and REST APIs</li>
+              <li>Database design and auth</li>
+              <li>Clean, documented code</li>
+            </ul>
+            <!-- PLACEHOLDER: confirm the wording, starting price and delivery time -->
+            <p class="service__price">From <span class="ph" data-placeholder>$350</span> · <span class="ph" data-placeholder>2 to 4 weeks</span></p>
+          </article>
+          <article class="service" data-reveal>
+            <div class="service__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/></svg></div>
+            <h3>AI integrations and automation</h3>
+            <p>Add AI-powered features and save hours by automating repetitive work.</p>
+            <ul class="service__list">
+              <li>LLM and API integration</li>
+              <li>Chatbots and assistants</li>
+              <li>Workflow automation</li>
+            </ul>
+            <!-- PLACEHOLDER: confirm the wording, starting price and delivery time -->
+            <p class="service__price">From <span class="ph" data-placeholder>$200</span> · <span class="ph" data-placeholder>7 to 14 days</span></p>
+          </article>
+          <article class="service" data-reveal>
+            <div class="service__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.7 2.7-2.4-.6-.6-2.4Z"/></svg></div>
+            <h3>Fixes and improvements</h3>
+            <p>Broken layout on mobile, slow page, or a feature that needs adding? I'll sort it out.</p>
+            <ul class="service__list">
+              <li>Responsive and browser bugs</li>
+              <li>Speed and accessibility clean-up</li>
+              <li>Small features and redesigns</li>
+            </ul>
+            <!-- PLACEHOLDER: confirm the starting price and hourly rate -->
+            <p class="service__price">From <span class="ph" data-placeholder>$30, or $12 an hour</span></p>
+          </article>
+          <article class="service service--cta" data-reveal>
+            <div class="service__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></div>
+            <h3>Not sure what you need?</h3>
+            <p>Describe the idea in a few lines. I'll reply with what I'd build, how long it takes and what it costs.</p>
+            <a class="btn btn-primary" href="#contact">Get a quote</a>
+          </article>
+        </div>
       </div>
     </section>
 

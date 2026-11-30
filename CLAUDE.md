@@ -6,7 +6,7 @@ Hamza Ahmed's personal portfolio. Site address: https://personal-portfolio-up.ne
 
 ## Current state
 
-The new design is being built in parts on the `redesign` branch. `main` keeps the old site until the whole redesign is done. Built so far: foundation, navbar, hero and footer. About, Services, Skills, Projects, Process, Testimonials, FAQ and Contact are marked placeholder sections.
+The new design is being built in parts on the `redesign` branch. `main` keeps the old site until the whole redesign is done. Built so far: foundation, navbar, hero, stats strip, About, Services and footer. Skills, Projects, Process, Testimonials, FAQ and Contact are marked placeholder sections.
 
 - **Design reference:** [docs/design/portfolio-design.html](docs/design/portfolio-design.html), with its images in `docs/design/img/`. It is the source of truth for layout, copy, colours, type, breakpoints and behaviour. Do not edit it.
 - It is a single-file preview, not production code. When building from it:

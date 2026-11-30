@@ -1,5 +1,7 @@
 // Container and small layout helpers.
 
+@use "../breakpoints" as *;
+
 .container {
   width: 100%;
   max-width: calc(var(--container) + var(--gutter) * 2);
@@ -10,6 +12,15 @@
 
 .section {
   padding-block: var(--section-space);
+}
+
+// Heading block above a section's content
+.section-head {
+  margin-bottom: var(--space-6);
+
+  @include from("sm") {
+    margin-bottom: var(--space-7);
+  }
 }
 
 // Full-width coloured band behind a section
