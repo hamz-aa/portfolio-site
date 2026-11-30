@@ -1,0 +1,23 @@
+// Yellow dashed style for content that still has to be filled in.
+
+.ph {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--ph-bg);
+  color: var(--ph-fg);
+  outline: 1.5px dashed var(--ph-line);
+  outline-offset: 2px;
+  font-style: normal;
+}
+
+.ph-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 5px 10px;
+  border: 1px dashed var(--ph-line);
+  border-radius: var(--radius-xl);
+  background: var(--ph-bg);
+  color: var(--ph-fg);
+  font: 500 var(--fs-2xs) / 1.5 var(--f-mono);
+}

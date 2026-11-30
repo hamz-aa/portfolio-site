@@ -1,0 +1,123 @@
+// Design tokens as CSS custom properties.
+// --accent is for decoration (glow, underlines, progress bar).
+// --accent-strong is for text and button fills: it meets AA contrast.
+
+@mixin light-colors {
+  color-scheme: light;
+  --bg: #f5f6fb;
+  --surface: #ffffff;
+  --surface-2: #eceef7;
+  --fg: #12162b;
+  --muted: #566079;
+  --line: #dadef0;
+  --accent: #e8431f;
+  --accent-strong: #c83815;
+  --accent-ink: #ffffff;
+  --tint: #ffd9ee;
+  --glow-cool: #6f7cff;
+  --ok: #1c8a5a;
+  --ph-bg: #fff4c7;
+  --ph-fg: #6b5200;
+  --ph-line: #d9b400;
+  --shadow: 0 18px 40px -22px rgba(18, 22, 43, 0.35);
+}
+
+@mixin dark-colors {
+  color-scheme: dark;
+  --bg: #0c1020;
+  --surface: #141a30;
+  --surface-2: #1b2240;
+  --fg: #eef0fa;
+  --muted: #a3acc9;
+  --line: #273056;
+  --accent: #ff7152;
+  --accent-strong: #ff7152;
+  --accent-ink: #1a0b06;
+  --tint: #3a2150;
+  --glow-cool: #6f7cff;
+  --ok: #4cd391;
+  --ph-bg: #3a3110;
+  --ph-fg: #ffe48a;
+  --ph-line: #8a7413;
+  --shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.8);
+}
+
+:root {
+  @include light-colors;
+
+  // Browser window dots (the same in both themes)
+  --dot-close: #ff6b5b;
+  --dot-min: #ffc440;
+  --dot-max: #3cc97a;
+
+  // Fonts
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  // Type scale
+  --fs-2xs: 0.75rem; // 12px
+  --fs-xs: 0.8125rem; // 13px
+  --fs-sm: 0.875rem; // 14px
+  --fs-nav: 0.9375rem; // 15px
+  --fs-md: 1rem; // 16px
+  --fs-body: 1rem;
+  --fs-brand: 1.0625rem;
+  --fs-h3: 1.25rem;
+  --fs-menu: 1.5rem;
+  --fs-lead: clamp(1.05rem, 1.5vw, 1.25rem);
+  --fs-h2: clamp(2rem, 4.6vw, 3.3rem);
+  --fs-h1: 2.35rem;
+
+  // Spacing
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --section-space: 3.75rem;
+
+  // Radii
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
+  --radius-pill: 99px;
+
+  // Layout
+  --container: 1160px;
+  --gutter: 16px;
+  --header-h: 68px;
+  --header-gutter: clamp(16px, 3vw, 48px);
+  --tap: 44px;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark-colors;
+  }
+}
+
+:root[data-theme="dark"] {
+  @include dark-colors;
+}
+
+@media (min-width: 381px) {
+  :root {
+    --fs-brand: 1.1875rem;
+    --fs-h1: clamp(2.6rem, 6.4vw, 5rem);
+  }
+}
+
+@media (min-width: 641px) {
+  :root {
+    --fs-body: 1.0625rem;
+    --section-space: var(--space-9);
+  }
+}

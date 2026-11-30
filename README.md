@@ -1,8 +1,8 @@
 # Portfolio Site
 
-Hamza Ahmed's personal portfolio: a static site built with HTML, SASS (compiled with Gulp) and vanilla JavaScript, hosted on Netlify. A redesign in plain HTML, CSS and JavaScript is planned. The design reference is in [`docs/design/portfolio-design.html`](docs/design/portfolio-design.html).
+Hamza Ahmed's personal portfolio: a static site built with HTML, SASS (compiled with Gulp) and vanilla JavaScript, hosted on Netlify. It is being redesigned in parts. The design reference is in [`docs/design/portfolio-design.html`](docs/design/portfolio-design.html).
 
-View Live Site: [https://hamza-ahmed-cs.netlify.app/](https://hamza-ahmed-cs.netlify.app/)
+Site: [https://personal-portfolio-up.netlify.app/](https://personal-portfolio-up.netlify.app/)
 
 ## Run it locally
 
@@ -11,6 +11,7 @@ You need Node.js.
 ```bash
 npm ci        # install
 npx gulp      # build the CSS and watch for changes (Ctrl+C to stop)
+npm test      # build dist/ and check links and published files
 npx serve .   # preview, in a second terminal
 ```
 

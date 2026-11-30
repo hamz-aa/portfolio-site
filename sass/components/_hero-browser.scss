@@ -1,0 +1,207 @@
+@use "../breakpoints" as *;
+
+// Browser window that cycles through project screenshots
+
+.stage {
+  position: relative;
+  padding-block: 14px;
+
+  @include from("sm") {
+    padding-block: 0;
+  }
+}
+
+.float {
+  animation: floaty 7s ease-in-out infinite;
+}
+
+@keyframes floaty {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.browser {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+
+  @include from("sm") {
+    transform: rotate(1.6deg);
+    transition: transform 0.5s;
+
+    &:hover {
+      transform: rotate(0);
+    }
+  }
+}
+
+.browser__bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: var(--tap);
+  padding: 0 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.browser__dot {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--dot-close);
+
+  &:nth-child(2) {
+    background: var(--dot-min);
+  }
+
+  &:nth-child(3) {
+    background: var(--dot-max);
+  }
+}
+
+.browser__url {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  margin-left: var(--space-1);
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--muted);
+  font: 400 var(--fs-2xs) var(--f-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  @include from("sm") {
+    margin-left: 10px;
+  }
+}
+
+// Pause button for all the moving parts of the hero
+.motion-toggle {
+  display: none;
+  place-items: center;
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  color: var(--muted);
+
+  &:hover {
+    color: var(--fg);
+  }
+
+  &:focus-visible {
+    outline-offset: -5px;
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .icon-play {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .motion-toggle {
+    display: grid;
+  }
+
+  .js .browser__bar {
+    padding-right: 0;
+  }
+}
+
+.hero[data-motion="paused"] {
+  .glow span,
+  .float,
+  .chip,
+  .avail__dot {
+    animation-play-state: paused;
+  }
+
+  .motion-toggle .icon-pause {
+    display: none;
+  }
+
+  .motion-toggle .icon-play {
+    display: block;
+  }
+}
+
+.browser__view {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--surface-2);
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    opacity: 0;
+    transition: opacity 0.8s;
+  }
+
+  img.is-on {
+    opacity: 1;
+  }
+}
+
+.chip {
+  position: absolute;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow: var(--shadow);
+  font: 500 var(--fs-2xs) var(--f-mono);
+  animation: bob 5s ease-in-out infinite;
+
+  @include from("sm") {
+    padding: 8px 12px;
+    font-size: var(--fs-xs);
+  }
+}
+
+.chip--stack {
+  bottom: 0;
+  left: 6px;
+
+  @include from("sm") {
+    bottom: 46px;
+    left: -12px;
+  }
+
+  @include from("xxl") {
+    left: -18px;
+  }
+}
+
+.chip--responsive {
+  top: 0;
+  right: 6px;
+  background: var(--accent-strong);
+  color: var(--accent-ink);
+  animation-delay: -2s;
+
+  @include from("sm") {
+    top: -16px;
+    right: -6px;
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-8px);
+  }
+}

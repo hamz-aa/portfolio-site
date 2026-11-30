@@ -1,0 +1,76 @@
+// Builds dist/ and checks two things:
+// 1. every local file used by the pages, styles, scripts and SEO files is there,
+//    with the same upper and lower case (Netlify paths are case-sensitive);
+// 2. only website files are published.
+const fs = require("fs");
+const path = require("path");
+
+require("./build-site");
+
+const dist = path.join(__dirname, "..", "dist");
+const SITE = "https://personal-portfolio-up.netlify.app/";
+const PUBLIC = ["index.html", "robots.txt", "sitemap.xml", "js", "css", "fonts", "img", "utils"];
+
+const files = fs
+  .readdirSync(dist, { recursive: true, withFileTypes: true })
+  .filter((entry) => entry.isFile())
+  .map((entry) => path.relative(dist, path.join(entry.parentPath, entry.name)).replace(/\\/g, "/"));
+const published = new Set(files);
+
+const problems = [];
+let checked = 0;
+
+function check(reference, from) {
+  let target = reference.trim();
+  let base = path.posix.dirname(from);
+  if (target.startsWith(SITE)) {
+    target = target.slice(SITE.length) || "index.html";
+    base = ".";
+  } else if (/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(target)) {
+    return; // another site, mailto:, data: or an anchor
+  } else if (target.startsWith("/")) {
+    target = target.slice(1) || "index.html";
+    base = ".";
+  }
+  target = path.posix.join(base, decodeURIComponent(target.split(/[?#]/)[0]));
+  checked += 1;
+  if (!published.has(target)) problems.push(`${from}: missing file "${reference}"`);
+}
+
+const patterns = {
+  ".html": [/\s(?:src|href|poster)="([^"]+)"/g, /content="(https:\/\/[^"]+)"/g, /"url": "([^"]+)"/g],
+  ".css": [/url\(\s*["']?([^"')]+)["']?\s*\)/g],
+  ".js": [/\bfrom\s+"([^"]+)"/g, /\bimport\s*\(\s*"([^"]+)"/g],
+  ".xml": [/<loc>([^<]+)<\/loc>/g],
+  ".txt": [/^Sitemap:\s*(\S+)/gm],
+};
+
+for (const file of files) {
+  const list = patterns[path.extname(file)];
+  if (!list || file.startsWith("fonts/")) continue;
+  const text = fs.readFileSync(path.join(dist, file), "utf8");
+  for (const pattern of list) {
+    for (const match of text.matchAll(pattern)) check(match[1], file);
+  }
+  // Links to a section on the same page need a matching id.
+  if (file.endsWith(".html")) {
+    for (const [, id] of text.matchAll(/href="#([^"]+)"/g)) {
+      checked += 1;
+      if (!text.includes(`id="${id}"`)) problems.push(`${file}: no element with id "${id}"`);
+    }
+  }
+}
+
+for (const file of files) {
+  const top = file.split("/")[0];
+  const allowed = PUBLIC.includes(top) && (top !== "utils" || file === "utils/CV.pdf");
+  if (!allowed || /\.(md|scss|map|toml|json)$|(^|\/)\./i.test(file)) {
+    problems.push(`private file published: ${file}`);
+  }
+}
+
+if (problems.length) {
+  console.error(problems.join("\n"));
+  process.exit(1);
+}
+console.log(`OK: ${checked} local references resolve, ${files.length} published files, no private files.`);
