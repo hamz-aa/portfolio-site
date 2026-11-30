@@ -1,7 +1,9 @@
-// Builds dist/ and checks two things:
+// Builds dist/ and checks that:
 // 1. every local file used by the pages, styles, scripts and SEO files is there,
 //    with the same upper and lower case (Netlify paths are case-sensitive);
-// 2. only website files are published.
+// 2. only website files are published;
+// 3. the HTML has nothing the security headers would block, and new-tab links are safe;
+// 4. each counting number already shows its final value without JavaScript.
 const fs = require("fs");
 const path = require("path");
 
@@ -69,8 +71,25 @@ for (const file of files) {
   }
 }
 
+for (const file of files.filter((name) => name.endsWith(".html"))) {
+  const text = fs.readFileSync(path.join(dist, file), "utf8").replace(/<!--[\s\S]*?-->/g, "");
+  const tags = text.match(/<[a-z][^>]*>/gi) || [];
+  for (const tag of tags) {
+    const inlineScript = /^<script\b/i.test(tag) && !/\ssrc=|type="application\/ld\+json"/.test(tag);
+    if (inlineScript || /^<style\b/i.test(tag) || /\s(style|on[a-z]+)=/i.test(tag)) {
+      problems.push(`${file}: blocked by the security headers: ${tag.slice(0, 80)}`);
+    }
+    if (/target="_blank"/.test(tag) && !/rel="noopener noreferrer"/.test(tag)) {
+      problems.push(`${file}: new-tab link without rel="noopener noreferrer": ${tag.slice(0, 80)}`);
+    }
+  }
+  for (const [, count, shown] of text.matchAll(/data-count="([^"]+)"[^>]*>([^<]*)</g)) {
+    if (count !== shown) problems.push(`${file}: counter shows "${shown}" but counts to "${count}"`);
+  }
+}
+
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);
 }
-console.log(`OK: ${checked} local references resolve, ${files.length} published files, no private files.`);
+console.log(`OK: ${checked} local references resolve, ${files.length} published files, no private files, HTML checks passed.`);
