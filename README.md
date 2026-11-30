@@ -1,5 +1,31 @@
 # Portfolio Site
 
-My personal portfolio site.
+Hamza Ahmed's personal portfolio: a static site built with HTML, SASS (compiled with Gulp) and vanilla JavaScript, hosted on Netlify. A redesign in plain HTML, CSS and JavaScript is planned. The design reference is in [`docs/design/portfolio-design.html`](docs/design/portfolio-design.html).
 
 View Live Site: [https://hamza-ahmed-cs.netlify.app/](https://hamza-ahmed-cs.netlify.app/)
+
+## Run it locally
+
+You need Node.js.
+
+```bash
+npm ci        # install
+npx gulp      # build the CSS and watch for changes (Ctrl+C to stop)
+npx serve .   # preview, in a second terminal
+```
+
+`css/index.css` is built from `sass/` and committed, so rebuild it after changing SASS.
+
+## Publishing
+
+Netlify publishes only the `dist/` folder. It is built by `node scripts/build-site.js`, which copies the website files listed in that script. Add any new public file to that list.
+
+## Rules
+
+- One branch and one pull request for each feature, fix or major piece of work. Start from an up-to-date `main`.
+- After pushing a branch, share a manual pull request link, title and description. Do not use the GitHub CLI. The owner opens and merges the pull request.
+- Create and run the tests each major piece of work needs, without extra ones.
+- Mobile first, accessible, fast and SEO-friendly. No framework.
+- Placeholder content must be realistic and clearly marked.
+
+Full details and known issues: [`docs/RULES.md`](docs/RULES.md).
