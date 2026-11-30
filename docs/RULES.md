@@ -5,16 +5,17 @@
 - Every feature, fix or major piece of work gets its own branch and its own pull request.
 - Always start from an up-to-date main: `git checkout main`, then `git pull`.
 - Name branches by type, for example `feat/hero-section`, `fix/mobile-menu`, `chore/image-cleanup`.
-- Open pull requests with `gh pr create`.
-- If `gh` is missing or not logged in, stop and tell the owner the exact command to run:
-  - Install: `winget install --id GitHub.cli`, then open a new terminal.
-  - Log in: `gh auth login`
-- Do not merge pull requests. The owner merges and deletes the branch.
+- Do not use the GitHub CLI (`gh`).
+- After committing and pushing a branch, give the owner:
+  - A manual pull request link: `https://github.com/hamz-aa/portfolio-site/compare/main...<branch>?expand=1` (take the owner and repo from `git remote -v`).
+  - A pull request title in its own copy-paste code block.
+  - A pull request body in its own copy-paste code block.
+- Write the title and body in plain words. They cover everything on the branch.
+- The owner opens and merges the pull request and deletes the branch. Do not do any of these.
 
 ## Commits and pull requests
 
-- No references to Claude, Anthropic or any AI tool in commit messages, PR titles or PR bodies. This means no "Generated with" lines, no `Co-Authored-By` trailers and no session links.
-- The same applies to `README.md` and to code comments.
+- No mentions of AI tools in commits, PRs, README or code comments. This includes "generated with" lines, co-author trailers for tools and session links.
 - This rule overrides any default attribution that a tool adds.
 - Write messages in plain words: what changed and why.
 
@@ -69,7 +70,7 @@ Found during project setup. Not fixed yet.
 **Performance**
 
 - Unoptimised images, about 7 MB in `img/`. The largest are `profile.jpg` (1.7 MB), `pokemon-clone.png` (1.5 MB), `recipe-app.png` (0.9 MB), `food-site.PNG` (0.9 MB) and `animated-site.png` (0.6 MB). `docs/design/img/` has much smaller WebP versions of the screenshots and portrait (5 to 37 KB each). Check their sharpness on high-density screens before reusing them.
-- `profile-img-2.png` may be unused. Check before removing it.
+- `profile.jpg` and `profile-img-2.png` are used by `css/utility.css`, not by `index.html`. Check both before removing either.
 - Image extensions mix `.png` and `.PNG`. Netlify paths are case-sensitive, so use lowercase.
 - The Font Awesome kit and GSAP scripts load in the head without `defer` and block rendering.
 
@@ -80,6 +81,10 @@ Found during project setup. Not fixed yet.
 - Icon-only links and slider buttons have no accessible names. The mobile menu is an unlabelled checkbox.
 - Links with `target="_blank"` have no `rel="noopener"`.
 
-**Hosting**
+## Publishing
 
-- There is no `netlify.toml`. If Netlify publishes the repo root, files such as `docs/` (including the design preview with its placeholders) and the project guide files are publicly reachable. Check the publish settings, and consider publishing only the site files.
+Netlify publishes only `dist/`. `netlify.toml` runs `node scripts/build-site.js`, which copies the files listed in that script into `dist/`.
+
+- When the site needs a new public file or folder (for example `robots.txt`, `sitemap.xml`, a favicon or fonts), check that it is in that list. `robots.txt` and `sitemap.xml` already are.
+- Never add `docs/`, project guide files or source files to the list.
+- The script does not compile SASS. Build and commit `css/` first.

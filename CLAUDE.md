@@ -34,6 +34,9 @@ img/             images
 utils/CV.pdf     downloadable CV
 gulpfile.js      SASS build
 docs/            RULES.md and design/ (the design reference)
+netlify.toml     Netlify build command and publish folder
+scripts/         build-site.js: copies the public files into dist/
+dist/            publish output (not committed)
 .claude/skills/  accessibility, performance, seo, netlify-forms
 ```
 
@@ -51,7 +54,7 @@ npx serve .            # local preview, in a second terminal
 - PurgeCSS only scans `*.html`. A class that only JavaScript adds is removed from the built CSS.
 - `npm test` is only a stub. No test setup exists yet.
 - Preview the design reference at `/docs/design/portfolio-design.html` on the same local server.
-- There is no `netlify.toml`. Build and publish settings live in the Netlify dashboard. Check them before changing the folder layout or build.
+- Netlify publishes only `dist/` (see `netlify.toml`). Run `node scripts/build-site.js` to build it, and `npx serve dist` to preview what will be published. A new public file must be in the script's list. See "Publishing" in [docs/RULES.md](docs/RULES.md).
 
 ## Coding conventions
 
@@ -75,10 +78,14 @@ npx serve .            # local preview, in a second terminal
 1. `git checkout main && git pull`
 2. Create a branch for one feature, fix or major piece of work.
 3. Build it, then create and run the tests it needs.
-4. Commit, push, and open a PR with `gh pr create`. If `gh` is missing or not logged in, stop and give the owner the exact command to run.
-5. Do not merge. The owner merges and deletes the branch.
+4. Commit and push the branch.
+5. Do not use `gh`. Give the owner:
+   - the manual PR link `https://github.com/hamz-aa/portfolio-site/compare/main...<branch>?expand=1` (take the owner and repo from `git remote -v`),
+   - a PR title in its own copy-paste code block,
+   - a PR body in its own copy-paste code block.
+6. The owner opens and merges the PR and deletes the branch.
 
-No references to AI tools in commits or PRs. The full rule is in [docs/RULES.md](docs/RULES.md).
+Write PR titles and bodies in plain words. No mentions of AI tools in commits, PRs, README or code comments. The full rules are in [docs/RULES.md](docs/RULES.md).
 
 ## Planned later work
 
