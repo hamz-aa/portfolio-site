@@ -5,11 +5,13 @@
 // 3. the HTML has nothing the security headers would block, and new-tab links are safe;
 // 4. each counting number already shows its final value without JavaScript;
 // 5. the optimised screenshots match their originals and no published image is large;
-// 6. placeholder cards contain nothing that links anywhere.
+// 6. placeholder cards contain nothing that links anywhere;
+// 7. every yellow placeholder is marked, and none is in the head of the page.
 const fs = require("fs");
 const path = require("path");
 
 const { findOutdated } = require("./build-images");
+const { scanHtml } = require("./check-launch");
 
 require("./build-site");
 
@@ -114,6 +116,14 @@ for (const card of cards.filter((html) => /^<article\b[^>]*\sdata-placeholder/.t
   if (/<(a|area|button|form)\b|\s(xlink:)?href=/i.test(card)) {
     problems.push("index.html: a placeholder card contains a link or a button");
   }
+}
+
+const source = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+for (const item of scanHtml(source, "index.html").filter((found) => found.unmarked)) {
+  problems.push(`index.html:${item.line}: yellow placeholder without data-placeholder`);
+}
+if (/placeholder/i.test(source.slice(0, source.indexOf("</head>")))) {
+  problems.push("index.html: placeholder content in the head (title, meta tags or structured data)");
 }
 
 if (problems.length) {

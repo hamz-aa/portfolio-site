@@ -1,0 +1,82 @@
+// Client reviews. .quote is a normal card. .quote--placeholder gives sample
+// reviews the yellow dashed style.
+
+@use "../breakpoints" as *;
+
+.testimonials__note {
+  margin-top: var(--space-4);
+}
+
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+
+  @include from("sm") {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include from("lg") {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.quote {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2xl);
+  background: var(--bg);
+
+  @include from("sm") {
+    padding: 28px;
+  }
+}
+
+.quote.quote--placeholder {
+  border: 2px dashed var(--ph-line);
+  background: var(--ph-bg);
+  color: var(--ph-fg);
+
+  .quote__avatar {
+    background: var(--ph-line);
+    opacity: 0.6;
+  }
+}
+
+.quote__mark {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border: 1px dashed var(--ph-line);
+  border-radius: var(--radius-xl);
+  font: 500 0.6875rem / 1.5 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.quote__text {
+  font: 500 1.1rem / 1.5 var(--f-display);
+}
+
+// Kept at the bottom so the names line up across a row.
+.quote__who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: auto;
+  font-size: var(--fs-sm);
+}
+
+.quote__avatar {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.quote__name {
+  display: block;
+}

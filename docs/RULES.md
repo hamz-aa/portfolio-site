@@ -37,11 +37,14 @@ The yellow dashed items in the design are placeholders.
 
 - Replace each one with a realistic value that fits this portfolio (a believable price range or timeline, not random text or `[x]`).
 - Mark every one clearly so it can be found and replaced:
-  - Keep the yellow dashed style (`.ph`, `.ph-banner`, `.quote`, `.ph-card`).
+  - Keep the yellow dashed style (`.ph`, `.ph-banner`, `.quote--placeholder`, `.project--placeholder`). `npm test` fails if one of these has no `data-placeholder`.
   - Add a `data-placeholder` attribute to the element.
   - Add a `<!-- PLACEHOLDER: what is needed -->` comment next to it.
   - In places that cannot hold markup, such as `<option>` text or JavaScript data, add a `PLACEHOLDER` comment.
-- To list them all: `git grep -n -i placeholder -- index.html js sass`. This also matches the HTML `placeholder` attribute on form fields.
+- To list them all: `npm run check:launch`. It builds `dist/` and prints each marked element, each yellow element that lost its mark, each `PLACEHOLDER` comment with no marked element next to it, and text that is not true while placeholder cards are listed. It exits with an error while anything is left. It is not part of `npm test`.
+- The launch check cannot judge facts. Also check by hand that prices, times and the email address are right everywhere, including the same values in Services, Process and FAQ, and that `utils/CV.pdf` is current.
+- To add a real review, follow the comment above the Testimonials section in `index.html`. Publish a client's words only with their permission.
+- Do not name a payment service until the owner has confirmed that it works from Pakistan.
 - Keep placeholders out of the page title, meta tags and structured data.
 - Testimonials must be obviously sample content. Do not use names, companies or platforms that could be taken as real clients.
 - Visitors can see placeholders. Before the new design goes to the live site, the owner confirms each one is replaced, removed, or fine to show. Invented reviews, prices and availability must not appear as fact.

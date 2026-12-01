@@ -12,6 +12,7 @@ You need Node.js.
 npm ci        # install
 npx gulp      # build the images and CSS, then watch for changes (Ctrl+C to stop)
 npm test      # build dist/ and check links and published files
+npm run check:launch   # list placeholders left before going live
 npx serve .   # preview, in a second terminal
 ```
 

@@ -1,0 +1,99 @@
+// FAQ built on <details>, so it opens and closes without JavaScript.
+// js/modules/faq.js adds the height animation.
+
+@use "../breakpoints" as *;
+
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+
+  @include from("lg") {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+
+// The padding gives the link a 44px tap area without moving the text.
+.faq__contact {
+  display: inline-block;
+  padding-block: 10px;
+  margin-block: -10px;
+  color: var(--accent-strong);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--line);
+
+  &:first-child {
+    border-top: 1px solid var(--line);
+  }
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 56px;
+  padding-block: 20px;
+  font: 700 1.05rem / 1.4 var(--f-display);
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  // Plus sign that turns into a cross. The empty text after the slash keeps
+  // screen readers from reading it.
+  &::after {
+    content: "+";
+    content: "+" / "";
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    font: 500 1.25rem / 1 var(--f-body);
+    transition: transform 0.3s, background-color 0.3s;
+  }
+
+  &:hover::after {
+    border-color: var(--accent-strong);
+  }
+
+  @include from("sm") {
+    padding-block: 22px;
+    font-size: 1.15rem;
+  }
+}
+
+.faq__item[open]:not(.is-closing) > .faq__question::after {
+  transform: rotate(45deg);
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+  color: var(--accent-ink);
+}
+
+.faq__answer {
+  overflow: hidden;
+
+  p {
+    max-width: 60ch;
+    padding-bottom: var(--space-5);
+    color: var(--muted);
+
+    @include from("sm") {
+      padding-right: 50px;
+    }
+  }
+
+  // Room for the dashed placeholder outline when the text wraps
+  .ph {
+    margin-inline: 2px;
+    line-height: 1.8;
+  }
+}
