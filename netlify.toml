@@ -3,6 +3,12 @@
   command = "node scripts/build-site.js"
   publish = "dist"
 
+# Netlify's own default makes browsers check every file again before reusing it.
+# HTML, CSS, JavaScript and the CV keep that default, because their names stay
+# the same when they change. The rules below only relax it for fonts and images.
+# Nothing is marked "immutable": no file name contains a version, so a changed
+# file must still be able to reach returning visitors.
+
 # Security headers for every page and file.
 # Everything the site loads comes from its own address, so the policy only
 # allows 'self'. Inline scripts and inline styles are blocked.
@@ -14,3 +20,15 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), usb=(), xr-spatial-tracking=()"
+
+# Fonts almost never change: reuse for 30 days.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+# A screenshot or icon can be replaced under the same name: reuse for 1 day.
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

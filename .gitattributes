@@ -2,3 +2,5 @@
 * text=auto
 *.woff2 binary
 *.pdf binary
+# Written by scripts/build-images.js with LF endings on every system
+assets/screenshots/manifest.json text eol=lf

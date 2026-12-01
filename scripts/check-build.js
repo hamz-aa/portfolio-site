@@ -8,7 +8,9 @@
 // 6. placeholder cards contain nothing that links anywhere;
 // 7. every yellow placeholder is marked, and none is in the head of the page;
 // 8. the contact form is set up for Netlify, the thank-you page is kept out of
-//    search results, the CV is published and every email link is right.
+//    search results, the CV is published and every email link is right;
+// 9. the 404 page is kept out of search results and works at any address, and
+//    the structured data is valid JSON.
 const fs = require("fs");
 const path = require("path");
 
@@ -19,7 +21,7 @@ require("./build-site");
 
 const dist = path.join(__dirname, "..", "dist");
 const SITE = "https://personal-portfolio-up.netlify.app/";
-const PUBLIC = ["index.html", "thank-you.html", "robots.txt", "sitemap.xml", "js", "css", "fonts", "img", "utils"];
+const PUBLIC = ["index.html", "thank-you.html", "404.html", "robots.txt", "sitemap.xml", "js", "css", "fonts", "img", "utils"];
 
 const files = fs
   .readdirSync(dist, { recursive: true, withFileTypes: true })
@@ -159,6 +161,18 @@ if (!/href="utils\/CV\.pdf" download="[^"]+\.pdf"/.test(page)) problems.push("in
 const emails = [...page.matchAll(/href="mailto:([^"]*)"/g)].map((match) => match[1]);
 if (!emails.length || emails.some((address) => address !== EMAIL)) {
   problems.push(`index.html: every mailto link must be ${EMAIL} (found: ${emails.join(", ") || "none"})`);
+}
+
+const notFound = read("404.html");
+if (!notFound.includes('<meta name="robots" content="noindex">')) problems.push("404.html: missing or not noindex");
+// A relative path would break when the page is served at a nested address.
+if (/\s(?:href|src)="(?![/#]|[a-z]+:)/i.test(notFound)) problems.push("404.html: every local path must start with /");
+if (/404/.test(read("sitemap.xml"))) problems.push("404.html must not be listed in sitemap.xml");
+
+try {
+  JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+} catch (error) {
+  problems.push("index.html: the structured data is missing or not valid JSON");
 }
 
 if (problems.length) {

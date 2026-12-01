@@ -10,6 +10,7 @@ const out = path.join(root, "dist");
 const files = [
   "index.html",
   "thank-you.html",
+  "404.html",
   "robots.txt",
   "sitemap.xml",
   "js",
