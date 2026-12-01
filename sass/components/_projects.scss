@@ -1,0 +1,315 @@
+// Category filter and project cards, including the placeholder cards.
+
+@use "../breakpoints" as *;
+
+// The filter needs the script, so it is hidden without it. On small screens it
+// is one row that swipes sideways, running to the edges of the screen. The
+// block padding leaves room for the focus outline.
+.filters {
+  --edge-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  --edge-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+
+  display: none;
+  gap: 10px;
+  overflow-x: auto;
+  margin: -6px calc(-1 * var(--edge-right)) 26px calc(-1 * var(--edge-left));
+  padding: 6px var(--edge-right) 6px var(--edge-left);
+  scroll-padding-inline: var(--edge-left) var(--edge-right);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @include from("sm") {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin-inline: 0;
+    margin-bottom: 28px;
+    padding-inline: 0;
+  }
+}
+
+.js .filters {
+  display: flex;
+}
+
+.filters__button {
+  flex: none;
+  min-height: var(--tap);
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: var(--fs-nav);
+  font-weight: 500;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+
+  &:hover {
+    border-color: var(--fg);
+  }
+
+  &:focus-visible {
+    border-radius: var(--radius-pill);
+  }
+
+  &[aria-pressed="true"] {
+    border-color: var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+  }
+}
+
+.filters__count {
+  margin-left: 2px;
+  font: 400 var(--fs-2xs) var(--f-mono);
+  opacity: 0.7;
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+
+  @include from("sm") {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include from("lg") {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2xl);
+  background: var(--surface);
+  transition: transform 0.5s var(--ease-out), box-shadow 0.3s, border-color 0.3s;
+
+  &:hover {
+    border-color: var(--fg);
+    box-shadow: var(--shadow);
+  }
+}
+
+.project__shot {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface-2);
+
+  img,
+  .art {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  img {
+    transition: transform 0.6s;
+  }
+
+  picture {
+    display: block;
+    height: 100%;
+  }
+}
+
+.project__kind {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--fg);
+  font: 500 0.6875rem / 1.4 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 22px;
+
+  > p {
+    color: var(--muted);
+    font-size: var(--fs-nav);
+    line-height: 1.5;
+  }
+}
+
+.project__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  li {
+    padding: 3px 10px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--bg);
+    font: 500 var(--fs-2xs) / 1.6 var(--f-mono);
+  }
+}
+
+// Kept at the bottom so the buttons line up across a row.
+.project__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 6px;
+
+  > * {
+    flex: 1 1 7.5rem;
+  }
+
+  .btn {
+    min-height: 52px;
+    padding-inline: var(--space-3);
+
+    @include from("sm") {
+      min-height: var(--tap);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project:hover {
+    transform: translateY(-6px);
+
+    .project__shot img {
+      transform: scale(1.06);
+    }
+  }
+
+  // Added by the script to the cards left after filtering
+  .project.is-entering {
+    animation: project-in 0.45s var(--ease-out) backwards;
+  }
+}
+
+@keyframes project-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.projects__empty,
+.projects__note {
+  margin-top: 30px;
+  color: var(--muted);
+  font-size: var(--fs-nav);
+}
+
+// Room for the dashed placeholder outline
+.projects__note {
+  line-height: 2;
+
+  .ph {
+    margin-inline: var(--space-1);
+  }
+}
+
+// Placeholder cards
+
+.project.project--placeholder {
+  border: 2px dashed var(--ph-line);
+  background: var(--ph-bg);
+  color: var(--ph-fg);
+
+  &:hover {
+    box-shadow: none;
+  }
+
+  .project__kind {
+    background: var(--ph-fg);
+    color: var(--ph-bg);
+  }
+
+  .project__body > p {
+    color: inherit;
+  }
+
+  .project__body > .project__pill {
+    align-self: flex-start;
+    padding: 3px 9px;
+    border: 1px dashed var(--ph-line);
+    border-radius: var(--radius-pill);
+    font: 500 0.6875rem / 1.5 var(--f-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .project__tags li {
+    border-color: var(--ph-line);
+    background: transparent;
+  }
+}
+
+.project__mark {
+  padding: 6px 10px;
+  border-bottom: 1.5px dashed var(--ph-line);
+  font: 500 0.6875rem / 1.3 var(--f-mono);
+  text-align: center;
+}
+
+.project__features {
+  display: grid;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+
+  li {
+    display: flex;
+    gap: 9px;
+
+    &::before {
+      content: "";
+      flex: none;
+      width: 6px;
+      height: 6px;
+      margin-top: 0.5em;
+      border-radius: 2px;
+      background: currentColor;
+      opacity: 0.7;
+    }
+  }
+}
+
+// Marks where a link will go. It is plain text, not a link or a button.
+.project__no-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 8px var(--space-1);
+  border: 1.5px dashed var(--ph-line);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-align: center;
+}
+
+// Colours of the drawn placeholder screenshots
+.art__bg { fill: var(--bg); }
+.art__sf { fill: var(--surface); }
+.art__ln { fill: var(--line); }
+.art__mu { fill: var(--muted); opacity: 0.45; }
+.art__ac { fill: var(--accent); }
+.art__fg { fill: var(--fg); }
+.art__dk { fill: #141a30; }
+.art__wh { fill: #fff; }
+.art__ghost { fill: var(--fg); opacity: 0.12; }

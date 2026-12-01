@@ -10,12 +10,12 @@ You need Node.js.
 
 ```bash
 npm ci        # install
-npx gulp      # build the CSS and watch for changes (Ctrl+C to stop)
+npx gulp      # build the images and CSS, then watch for changes (Ctrl+C to stop)
 npm test      # build dist/ and check links and published files
 npx serve .   # preview, in a second terminal
 ```
 
-`css/index.css` is built from `sass/` and committed, so rebuild it after changing SASS.
+`css/index.css` is built from `sass/` and committed, so rebuild it after changing SASS. Project screenshots work the same way: add the original to `assets/screenshots/`, run `npm run build:images` and commit the result.
 
 ## Publishing
 

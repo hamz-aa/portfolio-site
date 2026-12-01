@@ -4,7 +4,8 @@
   "description": "a simple personal portfolio site.",
   "scripts": {
     "build:css": "gulp styles",
-    "build": "gulp styles && node scripts/build-site.js",
+    "build:images": "node scripts/build-images.js",
+    "build": "node scripts/build-images.js && gulp styles && node scripts/build-site.js",
     "test": "node scripts/check-build.js"
   },
   "keywords": [],
@@ -14,7 +15,8 @@
     "gulp": "^4.0.2",
     "gulp-purgecss": "^5.0.0",
     "gulp-sass": "^5.1.0",
-    "sass": "^1.70.0"
+    "sass": "^1.70.0",
+    "sharp": "0.35.5"
   },
   "private": true
 }

@@ -1,6 +1,7 @@
 const { src, dest, watch, series } = require("gulp");
 const sass = require("gulp-sass")(require("sass"));
 const purgecss = require("gulp-purgecss");
+const { buildImages } = require("./scripts/build-images");
 
 function buildStyles() {
   return src("sass/**/*.scss")
@@ -19,9 +20,15 @@ function buildStyles() {
     .pipe(dest("css"));
 }
 
+function images() {
+  return buildImages();
+}
+
 function watchTask() {
+  watch("assets/screenshots/*.{png,jpg}", images);
   watch(["sass/**/*.scss", "*.html", "js/**/*.js"], buildStyles);
 }
 
 exports.styles = buildStyles;
-exports.default = series(buildStyles, watchTask);
+exports.images = images;
+exports.default = series(images, buildStyles, watchTask);

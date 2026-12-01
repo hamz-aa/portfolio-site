@@ -60,15 +60,21 @@ Found during project setup. Not fixed yet.
 
 **Performance**
 
-- Unoptimised images, about 7 MB in `img/`. The largest are `profile.jpg` (1.7 MB), `pokemon-clone.png` (1.5 MB), `recipe-app.png` (0.9 MB), `food-site.PNG` (0.9 MB) and `animated-site.png` (0.6 MB). `docs/design/img/` has much smaller WebP versions of the screenshots and portrait (5 to 37 KB each). Check their sharpness on high-density screens before reusing them.
-- `profile.jpg`, `profile-img-2.png` and `hamza_logo.png` are no longer used by the new page.
-- The hero preview uses the full-size screenshots from `img/`. The first one (about 350 KB) loads with the page.
-- Image extensions mix `.png` and `.PNG`. Netlify paths are case-sensitive, so use lowercase.
+- `img/profile.jpg`, `img/profile-img-2.png` and `img/hamza_logo.png` are no longer used by the new page. They are not published, but are still in the repository.
+
+## Screenshots
+
+- Put the original in `assets/screenshots/` as a `.png` or `.jpg` with a lowercase-with-hyphens name. About 1280 px wide or more, in a 16:10 shape, gives the best result. Other shapes are cropped from the top centre.
+- Run `npm run build:images` (`npx gulp` and `npm run build` also do it). It writes AVIF, WebP and JPEG files to `img/projects/`, and prints the `<picture>` HTML for each one it builds.
+- Paste that HTML into `index.html`, write the alt text and replace `SIZES` with the value the other cards use.
+- Commit the original, `assets/screenshots/manifest.json` and `img/projects/`. Never edit `img/projects/` by hand: the script removes files it does not produce.
+- `npm test` fails if the output is out of date or a published image is over 150 KB.
+- For a new project card, also set `data-categories` (`land`, `app`, `js`, `mern`) and update the button counts in the HTML. The script recounts them in the browser.
 
 ## Publishing
 
 Netlify publishes only `dist/`. `netlify.toml` runs `node scripts/build-site.js`, which copies the files listed in that script into `dist/`.
 
-- When the site needs a new public file or folder, check that it is in that list, then run `npm test`.
+- When the site needs a new public file or folder, check that it is in that list, then run `npm test`. Images in `img/` are listed one by one, apart from `icons/` and `projects/`.
 - Never add `docs/`, project guide files or source files to the list.
 - The script does not compile SASS. Build and commit `css/` first.

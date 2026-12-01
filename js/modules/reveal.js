@@ -29,6 +29,15 @@ function getObserver() {
   return observer;
 }
 
+// Ends the effect at once, for elements that are about to be moved or hidden.
+export function revealNow(elements) {
+  [...elements].forEach((element) => {
+    if (waiting.has(element)) show(element);
+    element.classList.remove("reveal-active");
+    element.style.transitionDelay = "";
+  });
+}
+
 export function reveal(elements, { stagger = 3 } = {}) {
   if (reducedMotion.matches || !("IntersectionObserver" in window)) return;
 

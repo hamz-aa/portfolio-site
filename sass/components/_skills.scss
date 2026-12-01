@@ -1,0 +1,100 @@
+// Skill groups with tags.
+
+@use "sass:map";
+@use "../breakpoints" as *;
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+
+  @include from("sm") {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.skill-group {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2xl);
+  background: var(--surface);
+
+  @include from("sm") {
+    padding: 28px;
+  }
+
+  h3 {
+    margin-bottom: 18px;
+    color: var(--muted);
+    font: 500 var(--fs-xs) / 1.4 var(--f-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+}
+
+.skill-group--wide {
+  grid-column: 1 / -1;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  font-size: var(--fs-nav);
+  font-weight: 500;
+  transition: transform 0.2s, background-color 0.2s, color 0.2s, border-color 0.2s;
+
+  // The dot is decoration only
+  &::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--tag-dot, var(--accent));
+  }
+
+  &:hover {
+    border-color: var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tag:hover {
+    transform: translateY(-3px) rotate(-1.5deg);
+  }
+}
+
+// Dot colours, the same in both themes. Tags without one use the accent colour.
+$dots: (
+  "vermilion": #e8431f,
+  "blue": #2d7ff9,
+  "pink": #cd6799,
+  "yellow": #f2c200,
+  "amber": #f2a000,
+  "cyan": #14a5c9,
+  "teal": #22b8c8,
+  "violet": #7b4fd1,
+  "purple": #6f42c1,
+  "green": #2fa84f,
+  "leaf": #4aa34a,
+);
+
+@each $name, $color in $dots {
+  .tag--#{$name} {
+    --tag-dot: #{$color};
+  }
+}
