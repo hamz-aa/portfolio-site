@@ -1,0 +1,118 @@
+{
+  "animated-site": {
+    "hash": "81e5b814dc30359289795c482dc87e43fd057436e7a61bddde047b26335fbdf3",
+    "files": [
+      "animated-site-400.avif",
+      "animated-site-400.webp",
+      "animated-site-640.avif",
+      "animated-site-640.webp",
+      "animated-site-960.avif",
+      "animated-site-960.webp",
+      "animated-site-1280.avif",
+      "animated-site-1280.webp",
+      "animated-site-640.jpg"
+    ]
+  },
+  "apple-clone": {
+    "hash": "acac1ca28ed82c5168654f008ab613dc3dc5504bbf22e68460343c9ffcc48ab0",
+    "files": [
+      "apple-clone-400.avif",
+      "apple-clone-400.webp",
+      "apple-clone-640.avif",
+      "apple-clone-640.webp",
+      "apple-clone-992.avif",
+      "apple-clone-992.webp",
+      "apple-clone-640.jpg"
+    ]
+  },
+  "car-rental-site": {
+    "hash": "82ac1f91e2e92a1b80016342d26a602ce2114235f9c89d6eefbb492db9ac5628",
+    "files": [
+      "car-rental-site-400.avif",
+      "car-rental-site-400.webp",
+      "car-rental-site-640.avif",
+      "car-rental-site-640.webp",
+      "car-rental-site-960.avif",
+      "car-rental-site-960.webp",
+      "car-rental-site-1280.avif",
+      "car-rental-site-1280.webp",
+      "car-rental-site-640.jpg"
+    ]
+  },
+  "dice-game": {
+    "hash": "f67687dc94486df65f8f7d75d27565d36664bf00eecd97cf76ae53806a75eb60",
+    "files": [
+      "dice-game-400.avif",
+      "dice-game-400.webp",
+      "dice-game-640.avif",
+      "dice-game-640.webp",
+      "dice-game-992.avif",
+      "dice-game-992.webp",
+      "dice-game-640.jpg"
+    ]
+  },
+  "e-commerce-site": {
+    "hash": "3ec523fbbaa45ffd72c66b620e6abbcad25772d4ce61833bc4fcef1ea88033e8",
+    "files": [
+      "e-commerce-site-400.avif",
+      "e-commerce-site-400.webp",
+      "e-commerce-site-640.avif",
+      "e-commerce-site-640.webp",
+      "e-commerce-site-992.avif",
+      "e-commerce-site-992.webp",
+      "e-commerce-site-640.jpg"
+    ]
+  },
+  "food-site": {
+    "hash": "30d555de35a6b96663fd2884e17f8b93256a0ad47341b89dee11b7f855f536b5",
+    "files": [
+      "food-site-400.avif",
+      "food-site-400.webp",
+      "food-site-640.avif",
+      "food-site-640.webp",
+      "food-site-960.avif",
+      "food-site-960.webp",
+      "food-site-640.jpg"
+    ]
+  },
+  "pokemon-clone": {
+    "hash": "80858926f2e7f7d789480ee6e2044b6dd77139e354c887538d86537dc80c1754",
+    "files": [
+      "pokemon-clone-400.avif",
+      "pokemon-clone-400.webp",
+      "pokemon-clone-640.avif",
+      "pokemon-clone-640.webp",
+      "pokemon-clone-960.avif",
+      "pokemon-clone-960.webp",
+      "pokemon-clone-1280.avif",
+      "pokemon-clone-1280.webp",
+      "pokemon-clone-640.jpg"
+    ]
+  },
+  "recipe-app": {
+    "hash": "4729ee424d7d1f8191e87afbb49d3d9191fc4274f53e6940ee5ca4c2b917f37e",
+    "files": [
+      "recipe-app-400.avif",
+      "recipe-app-400.webp",
+      "recipe-app-640.avif",
+      "recipe-app-640.webp",
+      "recipe-app-960.avif",
+      "recipe-app-960.webp",
+      "recipe-app-1280.avif",
+      "recipe-app-1280.webp",
+      "recipe-app-640.jpg"
+    ]
+  },
+  "social-media-site": {
+    "hash": "2f909be4e318f3acd55da6fc37ab06ec021825a284c77e2ebc858bbd01ce91f1",
+    "files": [
+      "social-media-site-400.avif",
+      "social-media-site-400.webp",
+      "social-media-site-640.avif",
+      "social-media-site-640.webp",
+      "social-media-site-992.avif",
+      "social-media-site-992.webp",
+      "social-media-site-640.jpg"
+    ]
+  }
+}

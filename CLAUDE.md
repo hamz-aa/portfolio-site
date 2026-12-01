@@ -6,7 +6,7 @@ Hamza Ahmed's personal portfolio. Site address: https://personal-portfolio-up.ne
 
 ## Current state
 
-The new design is being built in parts on the `redesign` branch. `main` keeps the old site until the whole redesign is done. Built so far: foundation, navbar, hero, stats strip, About, Services and footer. Skills, Projects, Process, Testimonials, FAQ and Contact are marked placeholder sections.
+The new design is being built in parts on the `redesign` branch. `main` keeps the old site until the whole redesign is done. Built so far: foundation, navbar, hero, stats strip, About, Services, Skills, Projects and footer. Process, Testimonials, FAQ and Contact are marked placeholder sections.
 
 - **Design reference:** [docs/design/portfolio-design.html](docs/design/portfolio-design.html), with its images in `docs/design/img/`. It is the source of truth for layout, copy, colours, type, breakpoints and behaviour. Do not edit it.
 - It is a single-file preview, not production code. When building from it:
@@ -32,13 +32,14 @@ js/              theme-init.js (runs in the head), main.js and modules/
 sass/            SASS source: index.scss, _breakpoints, base/, components/
 css/             index.css (built from sass/)
 fonts/           self-hosted woff2 fonts and their licences
-img/             images, icons/ (favicons) and og-image.png
+img/             published images: projects/ (generated, do not edit), icons/, profile.webp, og-image.png
+assets/          screenshots/ (originals and manifest.json, not published)
 robots.txt, sitemap.xml
 utils/CV.pdf     downloadable CV
 gulpfile.js      SASS build
 docs/            RULES.md and design/ (the design reference)
 netlify.toml     Netlify build command, publish folder and security headers
-scripts/         build-site.js (copies the public files into dist/) and check-build.js (tests it)
+scripts/         build-images.js (screenshots), build-site.js (fills dist/) and check-build.js (tests it)
 dist/            publish output (not committed)
 .claude/skills/  accessibility, performance, seo, netlify-forms
 ```
@@ -49,13 +50,15 @@ Needs Node.js (checked with Node 24).
 
 ```bash
 npm ci                 # install
-npx gulp               # build css/index.css, then watch (Ctrl+C to stop)
-npm run build          # build the CSS once, then dist/
+npx gulp               # build images and CSS, then watch (Ctrl+C to stop)
+npm run build:images   # build the screenshots that are new or changed
+npm run build          # build images and CSS once, then dist/
 npm test               # build dist/ and check links and published files
 npx serve .            # local preview, in a second terminal
 ```
 
 - `css/index.css` is committed and served as is. After a SASS change, rebuild and commit the CSS. Do not edit it by hand.
+- `img/projects/` is built from `assets/screenshots/` and committed, like the CSS. See "Screenshots" in [docs/RULES.md](docs/RULES.md).
 - PurgeCSS scans `*.html` and `js/`. Some selectors need the safelist in `gulpfile.js`. Check the built CSS after adding attribute selectors.
 - The Content-Security-Policy in `netlify.toml` blocks inline scripts, `style` attributes, `<style>` blocks and files from other sites. A local server does not send these headers, so check the console on a Netlify deploy preview.
 - Preview the design reference at `/docs/design/portfolio-design.html` on the same local server.

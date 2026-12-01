@@ -1,5 +1,6 @@
 // Cycles the screenshots in the hero browser window. The extra slides sit in a
 // <template>, so each image is only downloaded shortly before it is shown.
+// Each slide is an <img> inside a <picture>, which picks the file to download.
 import { reducedMotion } from "./media.js";
 
 const INTERVAL_MS = 3200;
@@ -21,9 +22,10 @@ export function initHeroBrowser() {
   const load = (index) => {
     const slide = slides[index];
     if (!slide.isConnected) {
-      slides[index] = document.importNode(slide, true);
+      const picture = document.importNode(slide.parentElement, true);
+      slides[index] = picture.querySelector("img");
       slides[index].setAttribute("aria-hidden", "true");
-      view.append(slides[index]);
+      view.append(picture);
     }
     return slides[index];
   };
@@ -48,7 +50,7 @@ export function initHeroBrowser() {
         select(next);
       } else if (image.complete) {
         // Drop a screenshot that failed to download.
-        image.remove();
+        image.parentElement.remove();
         slides.splice(next, 1);
         if (next < current) current -= 1;
       }

@@ -55,5 +55,7 @@ export function initScrollState() {
   window.addEventListener("scroll", queue, { passive: true });
   window.addEventListener("resize", queue, { passive: true });
   window.addEventListener("hashchange", queue);
+  // The page height also changes without scrolling, for example when the projects are filtered.
+  if ("ResizeObserver" in window) new ResizeObserver(queue).observe(document.body);
   update();
 }

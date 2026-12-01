@@ -3,9 +3,13 @@
 //    with the same upper and lower case (Netlify paths are case-sensitive);
 // 2. only website files are published;
 // 3. the HTML has nothing the security headers would block, and new-tab links are safe;
-// 4. each counting number already shows its final value without JavaScript.
+// 4. each counting number already shows its final value without JavaScript;
+// 5. the optimised screenshots match their originals and no published image is large;
+// 6. placeholder cards contain nothing that links anywhere.
 const fs = require("fs");
 const path = require("path");
+
+const { findOutdated } = require("./build-images");
 
 require("./build-site");
 
@@ -18,6 +22,7 @@ const files = fs
   .filter((entry) => entry.isFile())
   .map((entry) => path.relative(dist, path.join(entry.parentPath, entry.name)).replace(/\\/g, "/"));
 const published = new Set(files);
+const MAX_IMAGE_BYTES = 150 * 1024;
 
 const problems = [];
 let checked = 0;
@@ -54,6 +59,12 @@ for (const file of files) {
   for (const pattern of list) {
     for (const match of text.matchAll(pattern)) check(match[1], file);
   }
+  // srcset holds a list: "file 400w, file 640w"
+  if (file.endsWith(".html")) {
+    for (const [, list] of text.matchAll(/\ssrcset="([^"]+)"/g)) {
+      for (const candidate of list.split(",")) check(candidate.trim().split(/\s+/)[0], file);
+    }
+  }
   // Links to a section on the same page need a matching id.
   if (file.endsWith(".html")) {
     for (const [, id] of text.matchAll(/href="#([^"]+)"/g)) {
@@ -85,6 +96,23 @@ for (const file of files.filter((name) => name.endsWith(".html"))) {
   }
   for (const [, count, shown] of text.matchAll(/data-count="([^"]+)"[^>]*>([^<]*)</g)) {
     if (count !== shown) problems.push(`${file}: counter shows "${shown}" but counts to "${count}"`);
+  }
+}
+
+for (const { name } of findOutdated()) {
+  problems.push(`screenshot "${name}" is new or changed: run "npm run build:images"`);
+}
+
+for (const file of files.filter((name) => /\.(png|jpe?g|webp|avif|gif)$/i.test(name))) {
+  const { size } = fs.statSync(path.join(dist, file));
+  if (size > MAX_IMAGE_BYTES) problems.push(`image is too large to publish: ${file} (${Math.round(size / 1024)} KB)`);
+}
+
+const page = fs.readFileSync(path.join(dist, "index.html"), "utf8").replace(/<!--[\s\S]*?-->/g, "");
+const cards = page.match(/<article\b[\s\S]*?<\/article>/g) || [];
+for (const card of cards.filter((html) => /^<article\b[^>]*\sdata-placeholder/.test(html))) {
+  if (/<(a|area|button|form)\b|\s(xlink:)?href=/i.test(card)) {
+    problems.push("index.html: a placeholder card contains a link or a button");
   }
 }
 

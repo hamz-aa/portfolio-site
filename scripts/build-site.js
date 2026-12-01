@@ -6,7 +6,20 @@ const path = require("path");
 const root = path.join(__dirname, "..");
 const out = path.join(root, "dist");
 
-const files = ["index.html", "robots.txt", "sitemap.xml", "js", "css", "fonts", "img", "utils/CV.pdf"];
+// Images are listed one by one, so unused or unoptimised files in img/ stay private.
+const files = [
+  "index.html",
+  "robots.txt",
+  "sitemap.xml",
+  "js",
+  "css",
+  "fonts",
+  "img/icons",
+  "img/projects",
+  "img/profile.webp",
+  "img/og-image.png",
+  "utils/CV.pdf",
+];
 
 fs.rmSync(out, { recursive: true, force: true });
 
