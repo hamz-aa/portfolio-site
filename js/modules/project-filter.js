@@ -64,5 +64,18 @@ export function initProjectFilter() {
     if (button.getAttribute("aria-pressed") !== "true") apply(button);
   });
 
+  // On small screens the browser can leave a half-hidden button where it is
+  // when the keyboard reaches it. It is lined up with the start of the row,
+  // which is also where the row snaps to. A tap is left alone, so the button
+  // does not move under a finger.
+  group.addEventListener("focusin", ({ target }) => {
+    if (!target.matches(":focus-visible")) return;
+    const box = target.getBoundingClientRect();
+    const row = group.getBoundingClientRect();
+    if (box.left < row.left || box.right > row.right) {
+      target.scrollIntoView({ block: "nearest", inline: "start" });
+    }
+  });
+
   reveal(cards);
 }

@@ -6,7 +6,7 @@ Hamza Ahmed's personal portfolio. Site address: https://personal-portfolio-up.ne
 
 ## Current state
 
-The new design is being built in parts on the `redesign` branch. `main` keeps the old site until the whole redesign is done. Built so far: foundation, navbar, hero, stats strip, About, Services, Skills, Projects, Process, Testimonials, FAQ, Contact and footer. The testimonials are marked sample text.
+The new design is complete on the `redesign` branch: every section, the thank-you page and a 404 page. `main` keeps the old site until the team has worked through [docs/LAUNCH-CHECKLIST.md](docs/LAUNCH-CHECKLIST.md). The testimonials, two MERN projects, prices and times are still marked placeholders. Form delivery and the new headers have not been tested on a Netlify deployment.
 
 - **Design reference:** [docs/design/portfolio-design.html](docs/design/portfolio-design.html), with its images in `docs/design/img/`. It is the source of truth for layout, copy, colours, type, breakpoints and behaviour. Do not edit it.
 - It is a single-file preview, not production code. When building from it:
@@ -29,6 +29,7 @@ The new design is being built in parts on the `redesign` branch. `main` keeps th
 ```
 index.html       the page
 thank-you.html   shown after the contact form is sent without JavaScript (noindex)
+404.html         shown for a missing address (noindex)
 js/              theme-init.js (runs in the head), main.js and modules/
 sass/            SASS source: index.scss, _breakpoints, base/, components/
 css/             index.css (built from sass/)
@@ -38,8 +39,9 @@ assets/          screenshots/ (originals and manifest.json, not published)
 robots.txt, sitemap.xml
 utils/CV.pdf     downloadable CV
 gulpfile.js      SASS build
-docs/            RULES.md and design/ (the design reference)
-netlify.toml     Netlify build command, publish folder and security headers
+docs/            RULES.md, LAUNCH-CHECKLIST.md and design/ (the design reference)
+netlify.toml     Netlify build command, publish folder, security and caching headers
+.nvmrc           Node version used by Netlify
 scripts/         build-images.js (screenshots), build-site.js (fills dist/), check-build.js (tests it) and check-launch.js (lists placeholders)
 dist/            publish output (not committed)
 .claude/skills/  accessibility, performance, seo, netlify-forms

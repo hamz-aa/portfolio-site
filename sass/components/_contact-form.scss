@@ -28,9 +28,19 @@
   }
 }
 
-// The project types are longer than the budget ranges.
+// The project types are longer than the budget ranges. From "lg" the form sits
+// beside the text, so the two lists are stacked until there is room for both,
+// or the longest project type would be cut off.
 .contact-form__row--choices {
   @include from("sm") {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  }
+
+  @include from("lg") {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @include from("xl") {
     grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   }
 }

@@ -1,19 +1,19 @@
-// thank-you.html: shown after the form is sent without JavaScript.
+// Short single-message pages: thank-you.html and 404.html.
 
-.thank-you {
+.message-page {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   min-height: 100svh;
 }
 
-.thank-you__bar {
+.message-page__bar {
   display: flex;
   align-items: center;
   min-height: var(--header-h);
 }
 
-.thank-you__main {
+.message-page__main {
   display: flex;
   flex: 1;
   flex-direction: column;

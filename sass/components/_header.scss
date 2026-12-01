@@ -83,6 +83,13 @@
   letter-spacing: -0.02em;
   transform: rotate(-6deg);
   transition: transform 0.3s;
+
+  // Drawn here, so the link's only text is the name. The empty text after the
+  // slash keeps screen readers from reading it.
+  &::before {
+    content: "HA";
+    content: "HA" / "";
+  }
 }
 
 .site-header__actions {
