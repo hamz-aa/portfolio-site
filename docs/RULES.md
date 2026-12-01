@@ -42,7 +42,7 @@ The yellow dashed items in the design are placeholders.
   - Add a `<!-- PLACEHOLDER: what is needed -->` comment next to it.
   - In places that cannot hold markup, such as `<option>` text or JavaScript data, add a `PLACEHOLDER` comment.
 - To list them all: `npm run check:launch`. It builds `dist/` and prints each marked element, each yellow element that lost its mark, each `PLACEHOLDER` comment with no marked element next to it, and text that is not true while placeholder cards are listed. It exits with an error while anything is left. It is not part of `npm test`.
-- The launch check cannot judge facts. Also check by hand that prices, times and the email address are right everywhere, including the same values in Services, Process and FAQ, and that `utils/CV.pdf` is current.
+- The launch check cannot judge facts. Also check by hand that prices, times and the email address are right everywhere, including the same values in Services, Process, FAQ and Contact (reply time, start date and budget ranges), and that `utils/CV.pdf` is current.
 - To add a real review, follow the comment above the Testimonials section in `index.html`. Publish a client's words only with their permission.
 - Do not name a payment service until the owner has confirmed that it works from Pakistan.
 - Keep placeholders out of the page title, meta tags and structured data.
@@ -73,6 +73,38 @@ Found during project setup. Not fixed yet.
 - Commit the original, `assets/screenshots/manifest.json` and `img/projects/`. Never edit `img/projects/` by hand: the script removes files it does not produce.
 - `npm test` fails if the output is out of date or a published image is over 150 KB.
 - For a new project card, also set `data-categories` (`land`, `app`, `js`, `mern`) and update the button counts in the HTML. The script recounts them in the browser.
+
+## Contact form
+
+The form is in `index.html` and uses Netlify Forms.
+
+**How it works**
+
+- Netlify reads the static HTML at deploy time. It needs `name="contact"`, `method="POST"`, `data-netlify="true"` and the hidden `form-name` input with the same name. Do not create or rename the form with JavaScript.
+- Spam: Netlify's built-in filter, plus a trap field named `bot-field`, which stays inside `<p hidden>`. The form has both `netlify-honeypot` (the spelling in Netlify's documentation) and `data-netlify-honeypot`. No captcha or other third-party script.
+- With JavaScript, `js/modules/contact-form.js` posts URL-encoded data to `/`. JSON is not accepted by Netlify. Any response that is not successful shows an error with an email link, and keeps what was typed.
+- Without JavaScript, the browser posts to `/thank-you`, which is `thank-you.html`. That page is `noindex` and is not in `sitemap.xml`. Do not block it in `robots.txt`, or search engines cannot see the `noindex`.
+- The checks in the browser only help the visitor. They can be bypassed, so treat every submission as untrusted. Never log or store what visitors type.
+- The security headers already allow it (`form-action 'self'`, `connect-src 'self'`). Keep both limited to `'self'`.
+
+**To add a field**
+
+1. Add it inside the form in `index.html` with a unique `name`, a `<label for>`, the right `type` and `autocomplete`, and a `maxlength` for text. Use the `field` classes. A dropdown without an error line also takes `field--select`.
+2. To require it, add `required`, an error line `<p class="field__error" id="<field id>-error"></p>`, point `aria-describedby` at that id, and add a message to `rules` in `js/modules/contact-form.js`, using the field's `name`. Keep messages short enough for one line.
+3. Both ways of sending include the new field automatically. Run `npm test`, deploy, and send a test message. Renaming a field hides its older entries in the Netlify dashboard.
+
+**Netlify dashboard** (settings live there, not in code)
+
+1. Open the site, go to **Forms** and select **Enable form detection**.
+2. Deploy again. Detection applies from the next deploy. The `contact` form should then be listed under **Forms**.
+3. Go to **Forms > Submission notifications**, select **Add notification**, choose the email option, pick the `contact` form, enter the address and save.
+4. If the address does not belong to a Netlify team member, open the confirmation email sent to it and select **Confirm**. Nothing is sent to it before that.
+
+**Testing**
+
+- A local server cannot receive submissions. Some, such as `npx serve`, may not answer a POST the way Netlify does, so a success or error there proves nothing.
+- After each change to the form, send a real message on the deployed site and check that it appears in the dashboard and arrives by email. A success message alone is not proof. If it is missing, look in the spam submissions list.
+- Netlify's documentation does not say whether deploy previews accept submissions. Check the dashboard rather than assuming.
 
 ## Publishing
 

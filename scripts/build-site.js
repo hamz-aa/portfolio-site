@@ -9,6 +9,7 @@ const out = path.join(root, "dist");
 // Images are listed one by one, so unused or unoptimised files in img/ stay private.
 const files = [
   "index.html",
+  "thank-you.html",
   "robots.txt",
   "sitemap.xml",
   "js",

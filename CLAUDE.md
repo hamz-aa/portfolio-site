@@ -6,7 +6,7 @@ Hamza Ahmed's personal portfolio. Site address: https://personal-portfolio-up.ne
 
 ## Current state
 
-The new design is being built in parts on the `redesign` branch. `main` keeps the old site until the whole redesign is done. Built so far: foundation, navbar, hero, stats strip, About, Services, Skills, Projects, Process, Testimonials, FAQ and footer. Contact is a marked placeholder section. The testimonials are marked sample text.
+The new design is being built in parts on the `redesign` branch. `main` keeps the old site until the whole redesign is done. Built so far: foundation, navbar, hero, stats strip, About, Services, Skills, Projects, Process, Testimonials, FAQ, Contact and footer. The testimonials are marked sample text.
 
 - **Design reference:** [docs/design/portfolio-design.html](docs/design/portfolio-design.html), with its images in `docs/design/img/`. It is the source of truth for layout, copy, colours, type, breakpoints and behaviour. Do not edit it.
 - It is a single-file preview, not production code. When building from it:
@@ -28,6 +28,7 @@ The new design is being built in parts on the `redesign` branch. `main` keeps th
 
 ```
 index.html       the page
+thank-you.html   shown after the contact form is sent without JavaScript (noindex)
 js/              theme-init.js (runs in the head), main.js and modules/
 sass/            SASS source: index.scss, _breakpoints, base/, components/
 css/             index.css (built from sass/)
@@ -99,14 +100,11 @@ While the redesign is in progress, its branches start from an up-to-date `redesi
 
 Write PR titles and bodies in plain words. No mentions of AI tools in commits, PRs, README or code comments. The full rules are in [docs/RULES.md](docs/RULES.md).
 
-## Planned later work
+## Contact form, email and CV
 
-- **CV download link:** wire the new design's "Download CV" button to `utils/CV.pdf` and check the file is current.
-- **Email link:** wire the `mailto:` links and the "Copy" button, and confirm the address with the owner.
-- **Contact form that really sends:** use **Netlify Forms**. It suits a static Netlify site and needs no backend (checked against the `netlify-forms` skill; not yet tested on this site).
-  - Give the form `name="contact"`, `method="POST"` and `data-netlify="true"` in the static HTML. The design's form has no `name` yet.
-  - Add a honeypot field (`netlify-honeypot="bot-field"`).
-  - For sending with `fetch`, post URL-encoded data (not JSON) including `form-name`. Show success and error states, and check the response status.
-  - In the Netlify dashboard, the owner enables form detection, redeploys, and sets up email notifications.
-  - It cannot be tested on a plain local server. Test on a Netlify deploy preview or the live site.
-  - Remove the "Design preview" message.
+- The form uses **Netlify Forms**: no backend and no third-party script. Read "Contact form" in [docs/RULES.md](docs/RULES.md) before changing it.
+- `js/modules/contact-form.js` validates and sends it with `fetch`. Without JavaScript it submits normally to `thank-you.html`.
+- Email notifications are set in the Netlify dashboard, not in code.
+- Form delivery works only on Netlify. A local server cannot test it.
+- Every `mailto:` link uses jhamzaahmed@gmail.com. `npm test` checks this.
+- "Download CV" serves `utils/CV.pdf` as "Hamza Ahmed CV.pdf". To update the CV, replace that file and keep its name.

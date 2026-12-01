@@ -6,7 +6,9 @@
 // 4. each counting number already shows its final value without JavaScript;
 // 5. the optimised screenshots match their originals and no published image is large;
 // 6. placeholder cards contain nothing that links anywhere;
-// 7. every yellow placeholder is marked, and none is in the head of the page.
+// 7. every yellow placeholder is marked, and none is in the head of the page;
+// 8. the contact form is set up for Netlify, the thank-you page is kept out of
+//    search results, the CV is published and every email link is right.
 const fs = require("fs");
 const path = require("path");
 
@@ -17,7 +19,7 @@ require("./build-site");
 
 const dist = path.join(__dirname, "..", "dist");
 const SITE = "https://personal-portfolio-up.netlify.app/";
-const PUBLIC = ["index.html", "robots.txt", "sitemap.xml", "js", "css", "fonts", "img", "utils"];
+const PUBLIC = ["index.html", "thank-you.html", "robots.txt", "sitemap.xml", "js", "css", "fonts", "img", "utils"];
 
 const files = fs
   .readdirSync(dist, { recursive: true, withFileTypes: true })
@@ -124,6 +126,39 @@ for (const item of scanHtml(source, "index.html").filter((found) => found.unmark
 }
 if (/placeholder/i.test(source.slice(0, source.indexOf("</head>")))) {
   problems.push("index.html: placeholder content in the head (title, meta tags or structured data)");
+}
+
+const EMAIL = "jhamzaahmed@gmail.com";
+const read = (file) => (published.has(file) ? fs.readFileSync(path.join(dist, file), "utf8") : "");
+const form = (page.match(/<form\b[\s\S]*?<\/form>/) || [""])[0];
+const formTag = (form.match(/^<form\b[^>]*>/) || [""])[0];
+for (const attribute of [
+  'name="contact"',
+  'method="POST"',
+  'action="/thank-you"',
+  'data-netlify="true"',
+  'netlify-honeypot="bot-field"',
+  'data-netlify-honeypot="bot-field"',
+]) {
+  if (!formTag.includes(` ${attribute}`)) problems.push(`index.html: the contact form is missing ${attribute}`);
+}
+if (!form.includes('<input type="hidden" name="form-name" value="contact">')) {
+  problems.push("index.html: the contact form is missing the hidden form-name input");
+}
+if (!/<p hidden>(?:(?!<\/p>)[\s\S])*name="bot-field"/.test(form)) {
+  problems.push("index.html: the contact form is missing the hidden spam trap field");
+}
+const thankYou = read("thank-you.html");
+if (!thankYou.includes('<meta name="robots" content="noindex">')) problems.push("thank-you.html: missing or not noindex");
+if (/placeholder|class="ph[" -]/i.test(thankYou)) problems.push("thank-you.html: contains placeholder content");
+if (/thank-you/.test(read("sitemap.xml") + read("robots.txt"))) {
+  problems.push("thank-you.html must not be listed in sitemap.xml or robots.txt");
+}
+if (!read("utils/CV.pdf").startsWith("%PDF-")) problems.push("utils/CV.pdf: missing or not a PDF");
+if (!/href="utils\/CV\.pdf" download="[^"]+\.pdf"/.test(page)) problems.push("index.html: no CV download link");
+const emails = [...page.matchAll(/href="mailto:([^"]*)"/g)].map((match) => match[1]);
+if (!emails.length || emails.some((address) => address !== EMAIL)) {
+  problems.push(`index.html: every mailto link must be ${EMAIL} (found: ${emails.join(", ") || "none"})`);
 }
 
 if (problems.length) {
