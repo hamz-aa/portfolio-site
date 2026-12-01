@@ -1,0 +1,147 @@
+// Contact card. Its colours are the reverse of the page: dark in the light
+// theme and light in the dark theme.
+
+@use "../breakpoints" as *;
+
+.contact-section {
+  padding-top: var(--space-5);
+}
+
+.contact {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+  overflow: hidden;
+  padding: 28px 16px;
+  border-radius: 24px;
+  background: var(--fg);
+  color: var(--bg);
+
+  // Soft circle in the top corner
+  &::before {
+    content: "";
+    position: absolute;
+    top: -160px;
+    right: -140px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.18;
+    filter: blur(10px);
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+    min-width: 0;
+  }
+
+  @include from("xs") {
+    padding: 28px;
+  }
+
+  @include from("sm") {
+    padding: clamp(28px, 5vw, 64px);
+    border-radius: 32px;
+  }
+
+  @include from("lg") {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 56px;
+    align-items: center;
+  }
+}
+
+.contact__intro {
+  h2 {
+    max-width: 14ch;
+  }
+
+  .eyebrow {
+    color: var(--card-accent);
+  }
+
+  // The line height leaves room for the dashed placeholder outline.
+  .lede,
+  .contact__avail {
+    color: var(--bg);
+    color: color-mix(in srgb, var(--bg) 78%, transparent);
+    line-height: 1.8;
+  }
+
+  :focus-visible {
+    outline-color: var(--card-accent);
+  }
+}
+
+.contact__avail {
+  margin-top: var(--space-3);
+}
+
+.contact__list {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-6);
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-3);
+  }
+
+  svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.contact__link {
+  display: inline-flex;
+  align-items: center;
+  // Leaves room for the icon, so a long address wraps beside it.
+  max-width: calc(100% - 20px - var(--space-3));
+  min-height: var(--tap);
+  font: 500 var(--fs-sm) / 1.4 var(--f-mono);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--bg) 45%, transparent);
+  text-underline-offset: 6px;
+  overflow-wrap: anywhere;
+
+  &:hover {
+    color: var(--card-accent);
+  }
+
+  @include from("sm") {
+    font-size: var(--fs-md);
+  }
+}
+
+// Only useful with JavaScript
+.contact__copy {
+  display: none;
+  min-width: 72px;
+  min-height: var(--tap);
+  margin-left: calc(20px + var(--space-3));
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--bg) 45%, transparent);
+  border-radius: var(--radius-sm);
+  color: var(--bg);
+  font: 500 var(--fs-2xs) var(--f-mono);
+
+  &:hover {
+    border-color: var(--card-accent);
+    color: var(--card-accent);
+  }
+
+  @include from("sm") {
+    margin-left: 0;
+  }
+}
+
+.js .contact__copy {
+  display: inline-block;
+}

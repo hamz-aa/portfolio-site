@@ -7,6 +7,8 @@ import { initProjectFilter } from "./modules/project-filter.js";
 import { initCountUp } from "./modules/count-up.js";
 import { initFaq } from "./modules/faq.js";
 import { initYear } from "./modules/year.js";
+import { initCopyEmail } from "./modules/copy-email.js";
+import { initContactForm } from "./modules/contact-form.js";
 
 initTheme();
 initMenu();
@@ -16,4 +18,6 @@ reveal(document.querySelectorAll("[data-reveal]"));
 initProjectFilter();
 initCountUp();
 initFaq();
+initCopyEmail();
+initContactForm();
 initYear();

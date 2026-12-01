@@ -1,0 +1,32 @@
+// thank-you.html: shown after the form is sent without JavaScript.
+
+.thank-you {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.thank-you__bar {
+  display: flex;
+  align-items: center;
+  min-height: var(--header-h);
+}
+
+.thank-you__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-9);
+
+  h1 {
+    max-width: 14ch;
+  }
+
+  .btn {
+    margin-top: var(--space-6);
+  }
+}

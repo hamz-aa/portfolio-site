@@ -1,0 +1,180 @@
+@use "../breakpoints" as *;
+
+.contact-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding: 20px 14px;
+  border-radius: var(--radius-2xl);
+  background: var(--bg);
+  color: var(--fg);
+
+  @include from("xs") {
+    padding: 20px;
+  }
+
+  @include from("sm") {
+    padding: 28px;
+  }
+}
+
+.contact-form__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--space-4);
+
+  @include from("sm") {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// The project types are longer than the budget ranges.
+.contact-form__row--choices {
+  @include from("sm") {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  }
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding-bottom: var(--space-2);
+}
+
+// Fields without an error line keep the same spacing as the others.
+.field--select {
+  padding-bottom: calc(1.25rem + var(--space-2));
+}
+
+.field__label {
+  margin-bottom: 7px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+// Text of 16px stops phones from zooming in when a field is tapped.
+.field__control {
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 14px;
+  border: 1.5px solid var(--field-line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  font-size: var(--fs-md);
+  transition: border-color 0.2s;
+
+  &::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: var(--fg);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--accent-strong);
+    box-shadow: 0 0 0 1px var(--accent-strong);
+  }
+}
+
+select.field__control {
+  padding-inline: 10px 4px;
+}
+
+textarea.field__control {
+  min-height: 130px;
+  resize: vertical;
+}
+
+// One line is always reserved, so showing an error does not move the page.
+.field__error {
+  min-height: 1.25rem;
+  color: var(--accent-strong);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+.field__hint {
+  margin-bottom: var(--space-1);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.contact-form__submit {
+  width: 100%;
+
+  &:disabled {
+    transform: none;
+    opacity: 0.75;
+    cursor: progress;
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+// A spinner replaces the arrow while sending.
+.contact-form.is-sending .contact-form__submit {
+  svg {
+    display: none;
+  }
+
+  &::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+// Space for the longest message is reserved.
+.contact-form__status {
+  min-height: 6.4em;
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+
+  // The padding gives the link a 44px tap area without moving the text.
+  a {
+    display: inline-block;
+    padding-block: 11px;
+    margin-block: -11px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  &.is-error {
+    color: var(--accent-strong);
+    font-weight: 600;
+  }
+
+  &.is-success {
+    font-weight: 600;
+    // A green bar beside the text. A shadow takes no space.
+    padding-left: var(--space-4);
+    background: linear-gradient(var(--ok), var(--ok)) left top / 4px 1.6em no-repeat;
+  }
+
+  @include from("sm") {
+    min-height: 3.2em;
+  }
+}
