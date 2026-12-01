@@ -1,0 +1,86 @@
+// Process: five numbered steps joined by a dashed line. The line runs down the
+// left on small screens and across the top on wide ones.
+
+@use "../breakpoints" as *;
+
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  counter-reset: step;
+
+  @include from("lg") {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+.step {
+  position: relative;
+  min-height: var(--tap);
+  padding-left: 62px;
+  counter-increment: step;
+
+  @include from("lg") {
+    padding: 56px 0 0;
+  }
+
+  // Number
+  &::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--fg);
+    color: var(--bg);
+    font: 700 var(--fs-md) / 1 var(--f-display);
+  }
+
+  // Line to the next number
+  &::after {
+    content: "";
+    position: absolute;
+    top: 42px;
+    bottom: -22px;
+    left: 20px;
+    width: 2px;
+    background: repeating-linear-gradient(180deg, var(--line) 0 6px, transparent 6px 12px);
+
+    @include from("lg") {
+      top: 20px;
+      right: -18px;
+      bottom: auto;
+      left: 42px;
+      width: auto;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+    }
+  }
+
+  &:last-child::after {
+    display: none;
+  }
+
+  h3 {
+    margin-bottom: var(--space-2);
+    font-size: 1.15rem;
+  }
+
+  p {
+    color: var(--muted);
+    font-size: var(--fs-nav);
+    line-height: 1.5;
+  }
+
+  // Room for the dashed placeholder outline when the text wraps
+  .ph {
+    margin-inline: 2px;
+    line-height: 1.8;
+  }
+}

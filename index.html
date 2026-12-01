@@ -621,30 +621,144 @@
       </div>
     </section>
 
-    <!-- PLACEHOLDER: Process section, to be built in a later update -->
-    <section class="section pending" id="process" aria-labelledby="process-title" tabindex="-1">
-      <div class="container" data-reveal>
-        <p class="eyebrow">How I work</p>
-        <h2 id="process-title">Five clear steps from idea to launch</h2>
-        <p class="ph-banner" data-placeholder>PLACEHOLDER · this section is not built yet</p>
+    <section class="section" id="process" aria-labelledby="process-title" tabindex="-1">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">How I work</p>
+          <h2 id="process-title">Five clear steps from idea to launch</h2>
+        </div>
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <h3>Brief</h3>
+            <p>You tell me your goals, audience and deadline. I ask the questions that avoid surprises later.</p>
+          </li>
+          <li class="step" data-reveal>
+            <h3>Quote</h3>
+            <p>You get a fixed scope, price and timeline in writing before any work starts.</p>
+          </li>
+          <li class="step" data-reveal>
+            <h3>Build</h3>
+            <p>I build in small pieces and share progress so you can see it take shape.</p>
+          </li>
+          <!-- PLACEHOLDER: confirm the number of revision rounds (also in the FAQ) -->
+          <li class="step" data-reveal>
+            <h3>Review</h3>
+            <p><span class="ph" data-placeholder>2 rounds</span> of revisions until you're happy with it.</p>
+          </li>
+          <!-- PLACEHOLDER: confirm the support period after launch -->
+          <li class="step" data-reveal>
+            <h3>Launch</h3>
+            <p>I deploy the site, hand over the files and stay available for questions <span class="ph" data-placeholder>for 14 days after launch</span>.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- PLACEHOLDER: Testimonials section, to be built in a later update -->
-    <section class="section section--band pending" id="testimonials" aria-labelledby="testimonials-title" tabindex="-1">
-      <div class="container" data-reveal>
-        <p class="eyebrow">Testimonials</p>
-        <h2 id="testimonials-title">What clients say</h2>
-        <p class="ph-banner" data-placeholder>PLACEHOLDER · this section is not built yet</p>
+    <!-- How to add a real review: change the quote, name and role in one <figure>,
+         then remove its "quote--placeholder" class, "data-placeholder", the
+         "quote__mark" line and the comment above it. Only publish a client's
+         words with their permission. Remove the banner when all reviews are real. -->
+    <section class="section section--band testimonials" id="testimonials" aria-labelledby="testimonials-title" tabindex="-1">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Kind words</p>
+          <h2 id="testimonials-title">What clients say</h2>
+          <!-- PLACEHOLDER: replace the sample reviews with real ones, then remove this banner -->
+          <p class="testimonials__note"><span class="ph-banner" data-placeholder>PLACEHOLDER · sample text, to be replaced with real client reviews</span></p>
+        </div>
+        <div class="testimonials__grid">
+          <!-- PLACEHOLDER: a real client review about communication -->
+          <figure class="quote quote--placeholder" data-reveal data-placeholder>
+            <p class="quote__mark">Placeholder, not a real review</p>
+            <blockquote class="quote__text">
+              <p>Sample text: a client describes how clear the updates were and how easy it was to ask questions during the project.</p>
+            </blockquote>
+            <figcaption class="quote__who">
+              <span class="quote__avatar" aria-hidden="true"></span>
+              <span><b class="quote__name">Client name</b>Role and type of business</span>
+            </figcaption>
+          </figure>
+          <!-- PLACEHOLDER: a real client review about the quality of the work -->
+          <figure class="quote quote--placeholder" data-reveal data-placeholder>
+            <p class="quote__mark">Placeholder, not a real review</p>
+            <blockquote class="quote__text">
+              <p>Sample text: a client describes how the finished site looks and works, including on phones.</p>
+            </blockquote>
+            <figcaption class="quote__who">
+              <span class="quote__avatar" aria-hidden="true"></span>
+              <span><b class="quote__name">Client name</b>Role and type of business</span>
+            </figcaption>
+          </figure>
+          <!-- PLACEHOLDER: a real client review about timing or reliability -->
+          <figure class="quote quote--placeholder" data-reveal data-placeholder>
+            <p class="quote__mark">Placeholder, not a real review</p>
+            <blockquote class="quote__text">
+              <p>Sample text: a client describes whether the work arrived on the agreed date and what happened after launch.</p>
+            </blockquote>
+            <figcaption class="quote__who">
+              <span class="quote__avatar" aria-hidden="true"></span>
+              <span><b class="quote__name">Client name</b>Role and type of business</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- PLACEHOLDER: FAQ section, to be built in a later update -->
-    <section class="section pending" id="faq" aria-labelledby="faq-title" tabindex="-1">
-      <div class="container" data-reveal>
-        <p class="eyebrow">FAQ</p>
-        <h2 id="faq-title">Questions clients ask</h2>
-        <p class="ph-banner" data-placeholder>PLACEHOLDER · this section is not built yet</p>
+    <section class="section" id="faq" aria-labelledby="faq-title" tabindex="-1">
+      <div class="container faq">
+        <div data-reveal>
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Questions clients ask</h2>
+          <p class="lede">Something else? <a class="faq__contact" href="#contact">Send me a message</a>.</p>
+        </div>
+        <div data-reveal>
+            <!-- PLACEHOLDER: confirm the delivery times (also in Services) -->
+            <details class="faq__item" open>
+              <summary class="faq__question">How long does a project take?</summary>
+              <div class="faq__answer">
+                <p>A landing page usually takes <span class="ph" data-placeholder>5 to 7 days</span> and a full stack app <span class="ph" data-placeholder>3 to 5 weeks</span>. You get an exact timeline in the quote.</p>
+              </div>
+            </details>
+            <!-- PLACEHOLDER: confirm the lowest starting price (also in Services) -->
+            <details class="faq__item">
+              <summary class="faq__question">How much does it cost?</summary>
+              <div class="faq__answer">
+                <p>Prices start at <span class="ph" data-placeholder>$30</span> and depend on scope. I give a fixed quote after the first chat, so there are no surprise charges.</p>
+              </div>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__question">Which technologies do you use?</summary>
+              <div class="faq__answer">
+                <p>HTML, CSS/SCSS, JavaScript and React on the front end, Node, Express and MongoDB (MERN) or Python and Django on the back end, plus LLM APIs for AI features and automation. I pick what suits your project, not the other way round.</p>
+              </div>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__question">Will my site work on phones?</summary>
+              <div class="faq__answer">
+                <p>Yes. I design for mobile first and test across screen sizes before I hand anything over.</p>
+              </div>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__question">Can you change a site I already have?</summary>
+              <div class="faq__answer">
+                <p>Yes. Fixes, new sections, speed clean-ups and redesigns are all welcome. Send me the link and a short list of what to change.</p>
+              </div>
+            </details>
+            <!-- PLACEHOLDER: confirm where you work, the reply time and the payment terms. Name a payment service only after checking that it works from Pakistan -->
+            <details class="faq__item">
+              <summary class="faq__question">How do we communicate and pay?</summary>
+              <div class="faq__answer">
+                <p>I work through <span class="ph" data-placeholder>direct messages or a freelance platform</span> and reply within <span class="ph" data-placeholder>24 hours</span>. Payment terms: <span class="ph" data-placeholder>part upfront and the rest at agreed milestones</span>.</p>
+              </div>
+            </details>
+            <!-- PLACEHOLDER: confirm the number of revision rounds (also in Process) -->
+            <details class="faq__item">
+              <summary class="faq__question">How many revisions are included?</summary>
+              <div class="faq__answer">
+                <p><span class="ph" data-placeholder>2 rounds</span> of revisions are included in every quote.</p>
+              </div>
+            </details>
+        </div>
       </div>
     </section>
 

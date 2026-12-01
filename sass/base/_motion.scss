@@ -11,6 +11,14 @@
   opacity: 0.35;
 }
 
+// Parts not yet scrolled to are printed at full strength.
+@media print {
+  .reveal-pending {
+    transform: none;
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

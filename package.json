@@ -6,7 +6,8 @@
     "build:css": "gulp styles",
     "build:images": "node scripts/build-images.js",
     "build": "node scripts/build-images.js && gulp styles && node scripts/build-site.js",
-    "test": "node scripts/check-build.js"
+    "test": "node scripts/check-build.js",
+    "check:launch": "node scripts/check-launch.js"
   },
   "keywords": [],
   "author": "",

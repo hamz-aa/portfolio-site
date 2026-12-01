@@ -22,9 +22,10 @@ function show(element) {
 }
 
 function getObserver() {
-  observer ??= new IntersectionObserver(
-    (entries) => entries.filter((entry) => entry.isIntersecting).forEach((entry) => show(entry.target)),
-    { threshold: 0.12 }
+  // No threshold: the fade starts with the first pixel on screen, so text can
+  // never stay faint when scrolling stops with only an edge in view.
+  observer ??= new IntersectionObserver((entries) =>
+    entries.filter((entry) => entry.isIntersecting).forEach((entry) => show(entry.target))
   );
   return observer;
 }
